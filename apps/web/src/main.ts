@@ -30,7 +30,8 @@ let scene: Scene | undefined;
 let player: Player | undefined;
 let urlTimer: number | undefined;
 
-let basemap: BasemapStyle = params.get('basemap') === 'map' ? 'map' : 'satellite';
+const requestedBasemap = params.get('basemap');
+let basemap: BasemapStyle = requestedBasemap === 'map' || requestedBasemap === 'sandtable' ? requestedBasemap : 'satellite';
 const renderer = new CesiumRenderer({
   ionToken: params.get('ion') ?? import.meta.env.VITE_CESIUM_ION_TOKEN,
   basemap,
@@ -76,7 +77,7 @@ function syncUrl() {
   urlTimer = window.setTimeout(() => {
     const q = new URLSearchParams(location.search);
     q.set('lang', lang);
-    if (basemap === 'map') q.set('basemap', 'map');
+    if (basemap !== 'satellite') q.set('basemap', basemap);
     else q.delete('basemap');
     if (scene) q.set('battle', scene.id);
     if (player) q.set('t', secondsToHistDate(player.t));
@@ -95,6 +96,11 @@ async function openBattle(id: string, at?: string | null) {
     if (!s.playing) syncUrl();
   });
   if (at && parseHistDate(at)) player.seek(histDateToSeconds(at));
+  const cam = params.get('cam')?.split(',').map(Number);
+  if (cam && cam.length >= 3 && cam.every(Number.isFinite)) {
+    const [lon, lat, height, heading = 0, pitch = -50] = cam as number[];
+    renderer.flyTo({ lon: lon!, lat: lat!, height: height!, heading, pitch }, 0);
+  }
   updateTitle();
   syncUrl();
 }

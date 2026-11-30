@@ -21,5 +21,6 @@
   "narrative.phase": "第 {n} / {total} 阶段",
   "narrative.source": "出处：",
   "style.satellite": "卫星影像",
-  "style.map": "作战地图"
+  "style.map": "作战地图",
+  "style.sandtable": "沙盘"
 }

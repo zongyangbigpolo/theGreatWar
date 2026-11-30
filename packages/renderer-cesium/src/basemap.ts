@@ -181,8 +181,17 @@ export function createHillshade(source: TerrariumSource, zFactor = 2): ImageryLa
   );
 }
 
+type RGB = [number, number, number];
+interface Palette {
+  stops: [number, RGB][];
+  water: RGB;
+  /** Base brightness and hillshade strength. */
+  ambient: number;
+  relief: number;
+}
+
 /** Hypsometric tint stops (metres → RGB) in a muted parchment palette, like a printed campaign map. */
-const TINT: [number, [number, number, number]][] = [
+const TINT: [number, RGB][] = [
   [0, [236, 228, 204]],
   [200, [226, 216, 184]],
   [600, [214, 196, 158]],
@@ -191,22 +200,38 @@ const TINT: [number, [number, number, number]][] = [
   [3500, [160, 142, 120]],
   [5000, [232, 228, 222]],
 ];
-const WATER: [number, number, number] = [170, 196, 206];
+export const CAMPAIGN_MAP: Palette = { stops: TINT, water: [170, 196, 206], ambient: 0.62, relief: 0.5 };
 
-function tint(e: number): [number, number, number] {
-  for (let k = 1; k < TINT.length; k++) {
-    const [h1, c1] = TINT[k]!;
-    const [h0, c0] = TINT[k - 1]!;
+/** Sand-table palette: sandy olive lowlands, ochre and brown uplands, saturated water, strong relief. */
+export const SAND_TABLE: Palette = {
+  stops: [
+    [0, [196, 190, 138]],
+    [150, [206, 192, 136]],
+    [500, [204, 172, 116]],
+    [1000, [184, 142, 96]],
+    [1800, [156, 116, 80]],
+    [3000, [138, 108, 88]],
+    [4500, [236, 232, 226]],
+  ],
+  water: [82, 136, 178],
+  ambient: 0.5,
+  relief: 0.72,
+};
+
+function tint(stops: [number, RGB][], e: number): RGB {
+  for (let k = 1; k < stops.length; k++) {
+    const [h1, c1] = stops[k]!;
+    const [h0, c0] = stops[k - 1]!;
     if (e <= h1) {
       const f = (e - h0) / (h1 - h0);
       return [c0[0] + (c1[0] - c0[0]) * f, c0[1] + (c1[1] - c0[1]) * f, c0[2] + (c1[2] - c0[2]) * f];
     }
   }
-  return TINT[TINT.length - 1]![1];
+  return stops[stops.length - 1]![1];
 }
 
-/** Opaque shaded-relief map (elevation tint × hillshade), used as the "map" base style. */
-export function createRelief(source: TerrariumSource, zFactor = 2): ImageryLayer {
+/** Opaque shaded relief (elevation tint × hillshade) for the campaign-map and sand-table styles. */
+export function createRelief(source: TerrariumSource, zFactor = 2, palette: Palette = CAMPAIGN_MAP): ImageryLayer {
   return computedLayer(source, zFactor, (elev, shadeAt, img) => {
     for (let j = 0; j < TILE; j++) {
       for (let i = 0; i < TILE; i++) {
@@ -214,11 +239,11 @@ export function createRelief(source: TerrariumSource, zFactor = 2): ImageryLayer
         const o = (j * TILE + i) * 4;
         img.data[o + 3] = 255;
         if (e <= 0) {
-          [img.data[o], img.data[o + 1], img.data[o + 2]] = WATER;
+          [img.data[o], img.data[o + 1], img.data[o + 2]] = palette.water;
           continue;
         }
-        const light = 0.62 + 0.5 * Math.max(0, shadeAt(i, j));
-        const c = tint(e);
+        const light = palette.ambient + palette.relief * Math.max(0, shadeAt(i, j));
+        const c = tint(palette.stops, e);
         img.data[o] = Math.min(255, c[0] * light);
         img.data[o + 1] = Math.min(255, c[1] * light);
         img.data[o + 2] = Math.min(255, c[2] * light);
@@ -227,8 +252,8 @@ export function createRelief(source: TerrariumSource, zFactor = 2): ImageryLayer
   });
 }
 
-/** `satellite`: Sentinel-2 cloudless with hillshade; `map`: shaded-relief campaign-map style. */
-export type BasemapStyle = 'satellite' | 'map';
+/** `satellite`: Sentinel-2 cloudless with hillshade; `map`: shaded-relief campaign map; `sandtable`: 3D game board. */
+export type BasemapStyle = 'satellite' | 'map' | 'sandtable';
 
 export function createSatellite(): ImageryLayer {
   return new ImageryLayer(

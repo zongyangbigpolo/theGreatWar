@@ -6,6 +6,8 @@
 
 ![长津湖战役](docs/images/hero.jpg)
 
+![渡江战役 · 沙盘](docs/images/sandtable.jpg)
+
 ## 中文
 
 在三维地球上按时间回放战役：拖动时间轴，看部队进攻、迂回、撤退，战线随时间推移；每个阶段配有中英双语讲解和文献出处。
@@ -27,8 +29,8 @@
 - 左侧选择战役；右上角切换中文 / English。
 - 空格键播放 / 暂停，← → 切换阶段；点击时间轴上的圆点跳到对应阶段。
 - 链接可分享当前战役、时间和语言，例如 `?battle=1938-taierzhuang&t=1938-04-03&lang=en`。
-- 左上角可切换“卫星影像”与“作战地图”两种底图，均带三维地形（高程放大 2 倍）和河流湖泊。
-- 可选参数：`basemap=map` 默认使用作战地图；`terrain=0` 关闭三维地形；`exaggeration=3` 调整地形放大倍数；`ion=<token>` 改用 Cesium ion 全球地形。
+- 左上角可切换“卫星影像”“作战地图”“沙盘”三种视图，均带三维地形和河流湖泊；沙盘视图采用低角度斜视、高程放大 4 倍，并用带旗帜的立体兵牌表示部队位置。
+- 可选参数：`basemap=map` 或 `basemap=sandtable` 指定视图；`cam=经度,纬度,高度,朝向,俯仰` 指定镜头；`terrain=0` 关闭三维地形；`exaggeration=3` 调整地形放大倍数；`ion=<token>` 改用 Cesium ion 全球地形。
 
 ### 本地开发
 
@@ -75,8 +77,8 @@ Replay battles on a 3D globe: scrub the timeline to watch attacks, flanking move
 - Pick a battle on the left; switch 中文 / English at the top.
 - Space plays / pauses, ← → step through phases; click a dot on the timeline to jump to a phase.
 - Links capture battle, time and language, e.g. `?battle=1938-taierzhuang&t=1938-04-03&lang=en`.
-- Switch between Satellite and Campaign map at the top left; both use 3D terrain (2× exaggeration) with rivers and lakes.
-- Optional: `basemap=map`, `terrain=0`, `exaggeration=3`, or `ion=<token>` to use Cesium ion world terrain instead.
+- Switch between Satellite, Campaign map and Sand table at the top left. The sand table uses a low oblique camera, 4× terrain and 3D unit tokens with banners.
+- Optional: `basemap=map|sandtable`, `cam=lon,lat,height,heading,pitch`, `terrain=0`, `exaggeration=3`, or `ion=<token>` to use Cesium ion world terrain instead.
 
 ### Development
 

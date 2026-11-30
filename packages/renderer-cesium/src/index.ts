@@ -24,7 +24,8 @@ import {
   Viewer,
   buildModuleUrl,
 } from 'cesium';
-import { createHillshade, createRelief, createSatellite, createTerrain, TerrariumSource, type BasemapStyle } from './basemap';
+import { createHillshade, createRelief, createSatellite, createTerrain, SAND_TABLE, TerrariumSource, type BasemapStyle } from './basemap';
+import { obliqueCamera, Pieces } from './pieces';
 import {
   movementArrowAt,
   movementPathAt,
@@ -70,8 +71,11 @@ export class CesiumRenderer implements BattleRenderer {
   private entities: Entity[] = [];
   private labelTexts: { entity: Entity; text: I18nText }[] = [];
   private renderUntil = 0;
-  private layers?: { satellite: ImageryLayer; hillshade: ImageryLayer; relief: ImageryLayer };
+  private layers?: { satellite: ImageryLayer; hillshade: ImageryLayer; relief: ImageryLayer; sand: ImageryLayer };
   private style: BasemapStyle = 'satellite';
+  private pieces?: Pieces;
+  private lastCamera?: Camera;
+  private exaggeration = 2;
 
   constructor(private readonly options: CesiumRendererOptions = {}) {}
 
@@ -98,12 +102,15 @@ export class CesiumRenderer implements BattleRenderer {
       maximumRenderTimeChange: Infinity,
     });
     const relief = createRelief(elevation, exaggeration);
+    const sand = createRelief(elevation, exaggeration, SAND_TABLE);
     const hillshade = createHillshade(elevation, exaggeration);
     this.viewer.imageryLayers.add(relief);
+    this.viewer.imageryLayers.add(sand);
     this.viewer.imageryLayers.add(hillshade);
-    this.layers = { satellite, hillshade, relief };
+    this.layers = { satellite, hillshade, relief, sand };
+    this.exaggeration = terrain ? exaggeration : 1;
+    this.pieces = new Pieces(this.viewer, () => this.t);
     this.setBasemap(basemap);
-    if (terrain) this.viewer.scene.verticalExaggeration = exaggeration;
     const { scene } = this.viewer;
     scene.globe.enableLighting = false;
     scene.globe.depthTestAgainstTerrain = false;
@@ -189,7 +196,7 @@ export class CesiumRenderer implements BattleRenderer {
           horizontalOrigin: HorizontalOrigin.LEFT,
           heightReference: HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          show: new CallbackProperty(() => this.t >= m.start && this.t <= m.end, false),
+          show: new CallbackProperty(() => this.style !== 'sandtable' && this.t >= m.start && this.t <= m.end, false),
         },
       });
       this.labelTexts.push({ entity: label, text: m.label });
@@ -229,6 +236,7 @@ export class CesiumRenderer implements BattleRenderer {
       this.labelTexts.push({ entity, text: p.name });
     }
 
+    this.pieces?.load(scene);
     this.applyLang();
     this.flyTo(scene.camera, 0);
     this.refresh(3000);
@@ -239,11 +247,17 @@ export class CesiumRenderer implements BattleRenderer {
   }
 
   setBasemap(style: BasemapStyle): void {
+    const changedBoard = (style === 'sandtable') !== (this.style === 'sandtable');
     this.style = style;
-    if (!this.layers) return;
+    if (!this.layers || !this.viewer) return;
     this.layers.satellite.show = style === 'satellite';
     this.layers.hillshade.show = style === 'satellite';
     this.layers.relief.show = style === 'map';
+    this.layers.sand.show = style === 'sandtable';
+    const board = style === 'sandtable';
+    if (this.exaggeration > 1) this.viewer.scene.verticalExaggeration = board ? Math.max(4, this.exaggeration) : this.exaggeration;
+    if (this.pieces) this.pieces.visible = board;
+    if (changedBoard && this.lastCamera) this.flyTo(this.lastCamera, 1.5);
     this.refresh();
   }
 
@@ -257,8 +271,10 @@ export class CesiumRenderer implements BattleRenderer {
     this.applyLang();
   }
 
-  flyTo(camera: Camera, durationSec = 2): void {
+  flyTo(requested: Camera, durationSec = 2): void {
     const viewer = this.requireViewer();
+    this.lastCamera = requested;
+    const camera = this.style === 'sandtable' ? obliqueCamera(requested) : requested;
     viewer.camera.flyTo({
       destination: Cartesian3.fromDegrees(camera.lon, camera.lat, camera.height),
       orientation: {
@@ -316,12 +332,14 @@ export class CesiumRenderer implements BattleRenderer {
   }
 
   destroy(): void {
+    this.pieces?.clear();
     this.clear();
     this.viewer?.destroy();
     this.viewer = undefined;
   }
 
   private applyLang() {
+    this.pieces?.setLang(this.lang);
     for (const { entity, text } of this.labelTexts) {
       if (entity.label) entity.label.text = new ConstantProperty(tr(text, this.lang));
     }

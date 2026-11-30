@@ -17,7 +17,7 @@ import { Strings, type UiStrings } from './strings';
 
 export { Strings, type UiStrings } from './strings';
 
-export type BasemapChoice = 'satellite' | 'map';
+export type BasemapChoice = 'satellite' | 'map' | 'sandtable';
 
 export interface AppUiCallbacks {
   onSelectBattle(id: string): void;
@@ -109,7 +109,7 @@ export class AppUi {
       switcher.append(b);
     }
     const style = el('div', 'tgw-style');
-    for (const choice of ['satellite', 'map'] as const) {
+    for (const choice of ['satellite', 'map', 'sandtable'] as const) {
       const b = el('button', choice === this.basemap ? 'active' : '', esc(this.s.t(`style.${choice}`)));
       b.type = 'button';
       b.addEventListener('click', () => {
