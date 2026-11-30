@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vite/
+apps/web/public/cesium/
+apps/web/public/data/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.env
+.env.local
