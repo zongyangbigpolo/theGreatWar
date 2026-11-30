@@ -101,9 +101,9 @@ function resolveRefs(refs: { ref: string; loc?: string | I18nText }[] | undefine
   });
 }
 
-/** Battlefield-scale default arrow width: ~2.5% of the camera height. */
+/** Default arrow width grows with the square root of the battle's overview altitude (140 km → ~4 km, 700 km → ~9 km). */
 function baseWidthKm(camera: Camera): number {
-  return Math.max(0.3, (camera.height / 1000) * 0.025);
+  return Math.max(0.3, 0.35 * Math.sqrt(camera.height / 1000));
 }
 
 export function compileBattle(battle: Battle, sources: Source[]): Scene {
@@ -158,13 +158,15 @@ export function compileBattle(battle: Battle, sources: Source[]): Scene {
 
 export function compileCatalog(wars: War[], battles: Battle[]): Catalog {
   return {
-    wars: wars.map((w) => ({
-      id: w.id,
-      name: w.name,
-      summary: w.summary,
-      range: { start: histDateToSeconds(w.period.start), end: histDateToSeconds(w.period.end) },
-      battles: w.battles,
-    })),
+    wars: wars
+      .map((w) => ({
+        id: w.id,
+        name: w.name,
+        summary: w.summary,
+        range: { start: histDateToSeconds(w.period.start), end: histDateToSeconds(w.period.end) },
+        battles: w.battles,
+      }))
+      .sort((a, b) => a.range.start - b.range.start),
     battles: battles
       .map((b) => ({
         id: b.id,

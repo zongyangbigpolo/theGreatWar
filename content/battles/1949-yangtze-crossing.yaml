@@ -1,0 +1,264 @@
+# yaml-language-server: $schema=../../schema/battle.schema.json
+id: 1949-yangtze-crossing
+war: chinese-civil-war
+name: { zh: 渡江战役, en: Yangtze River Crossing Campaign }
+location: { zh: 长江中下游（湖口至江阴）及江南地区, en: "Middle and lower Yangtze (Hukou to Jiangyin) and the lands south of it" }
+summary:
+  zh: 国共和谈破裂后，中国人民解放军第二、第三野战军百万大军以木帆船为主要渡江工具，在西起湖口、东至江阴的千里战线上分东、中、西三路突破国民党军长江防线，随即解放南京、杭州、上海，摧毁国民党在江南的统治中心。
+  en: After peace talks collapsed, about a million men of the PLA Second and Third Field Armies crossed the Yangtze, largely in wooden sailing junks, along a 500-kilometre front from Hukou to Jiangyin. Striking in eastern, central and western groups, they shattered the Nationalist river defences and went on to take Nanjing, Hangzhou and Shanghai.
+period: { start: 1949-04-20, end: 1949-06-02 }
+camera: { lon: 119.2, lat: 27.3, height: 900000, heading: 0, pitch: -65 }
+note:
+  zh: 示意图：各兵团路线与控制区依据文献概略绘制，不代表精确位置。
+  en: "Schematic: army routes and controlled areas are approximated from the sources, not exact positions."
+sides:
+  - id: pla
+    name: { zh: 中国人民解放军第二、第三野战军, en: PLA Second & Third Field Armies }
+    short: { zh: 解放军, en: PLA }
+    color: "#c0392b"
+  - id: nra
+    name: { zh: 国民党军京沪杭警备部队及华中部队, en: Nationalist Nanjing–Shanghai–Hangzhou and Central China forces }
+    short: { zh: 国民党军, en: Nationalists }
+    color: "#2f6db5"
+commanders:
+  - { side: pla, name: { zh: 邓小平, en: Deng Xiaoping }, role: { zh: 总前委书记, en: Secretary of the General Front Committee } }
+  - { side: pla, name: { zh: 刘伯承, en: Liu Bocheng }, role: { zh: 第二野战军司令员，指挥西集团, en: "Commander, Second Field Army; western group" } }
+  - { side: pla, name: { zh: 陈毅, en: Chen Yi }, role: { zh: 第三野战军司令员, en: "Commander, Third Field Army" } }
+  - { side: pla, name: { zh: 粟裕, en: Su Yu }, role: { zh: 第三野战军副司令员，指挥东集团, en: "Deputy Commander, Third Field Army; eastern group" } }
+  - { side: pla, name: { zh: 谭震林, en: Tan Zhenlin }, role: { zh: 第三野战军副政委，指挥中集团, en: "Deputy Political Commissar, Third Field Army; central group" } }
+  - { side: nra, name: { zh: 李宗仁, en: Li Zongren }, role: { zh: 代总统, en: Acting President } }
+  - { side: nra, name: { zh: 汤恩伯, en: Tang Enbo }, role: { zh: 京沪杭警备总司令, en: "Commander, Nanjing–Shanghai–Hangzhou Garrison" } }
+  - { side: nra, name: { zh: 白崇禧, en: Bai Chongxi }, role: { zh: 华中军政长官, en: "Military and Administrative Chief, Central China" } }
+forces:
+  - side: pla
+    name: { zh: 东集团, en: Eastern Group }
+    note: { zh: 第三野战军第8、第10兵团，由扬中至张黄港段渡江, en: "Third Field Army 8th and 10th Army Groups; crossed between Yangzhong and Zhanghuanggang" }
+  - side: pla
+    name: { zh: 中集团, en: Central Group }
+    note: { zh: 第三野战军第7、第9兵团，由裕溪口至枞阳段渡江, en: "Third Field Army 7th and 9th Army Groups; crossed between Yuxikou and Zongyang" }
+  - side: pla
+    name: { zh: 西集团, en: Western Group }
+    note: { zh: 第二野战军第3、第4、第5兵团，由枞阳至望江段渡江, en: "Second Field Army 3rd, 4th and 5th Army Groups; crossed between Zongyang and Wangjiang" }
+  - side: pla
+    name: { zh: 合计, en: Total }
+    strength: { zh: 约百万人, en: about one million }
+  - side: nra
+    name: { zh: 汤恩伯集团, en: Tang Enbo's forces }
+    strength: { zh: 约45万人, en: "about 450,000" }
+    note: { zh: 防守湖口至上海段, en: Defending Hukou to Shanghai }
+  - side: nra
+    name: { zh: 白崇禧集团, en: Bai Chongxi's forces }
+    strength: { zh: 约25万人, en: "about 250,000" }
+    note: { zh: 防守湖口至宜昌段, en: Defending Yichang to Hukou }
+result:
+  zh: 解放军胜利。国民党长江防线全线崩溃，南京、杭州、武汉、上海等城市相继解放，国民党政府迁往广州。
+  en: PLA victory. The Nationalist Yangtze line collapsed; Nanjing, Hangzhou, Wuhan and Shanghai fell in turn and the Nationalist government moved to Guangzhou.
+casualties:
+  - side: nra
+    text: { zh: 据解放军战史，国民党军被歼43万余人, en: "According to PLA histories, over 430,000 Nationalist troops were put out of action" }
+places:
+  - { id: yangtze, name: { zh: 长江, en: Yangtze River }, coord: [116.65, 30.05], kind: river, rank: 1 }
+  - { id: nanjing, name: { zh: 南京, en: Nanjing }, coord: [118.78, 32.06], kind: hq, rank: 1, note: { zh: 国民政府首都, en: Nationalist capital } }
+  - { id: shanghai, name: { zh: 上海, en: Shanghai }, coord: [121.47, 31.23], kind: city, rank: 1 }
+  - { id: hangzhou, name: { zh: 杭州, en: Hangzhou }, coord: [120.16, 30.27], kind: city, rank: 1 }
+  - { id: jiangyin, name: { zh: 江阴要塞, en: Jiangyin Fortress }, coord: [120.28, 31.92], kind: fort, rank: 2 }
+  - { id: wuhu, name: { zh: 芜湖, en: Wuhu }, coord: [118.38, 31.33], kind: city, rank: 2 }
+  - { id: anqing, name: { zh: 安庆, en: Anqing }, coord: [117.05, 30.53], kind: city, rank: 2 }
+  - { id: zhenjiang, name: { zh: 镇江, en: Zhenjiang }, coord: [119.45, 32.2], kind: city, rank: 2 }
+  - { id: hukou, name: { zh: 湖口, en: Hukou }, coord: [116.22, 29.73], kind: town, rank: 2 }
+  - { id: wuxing, name: { zh: 吴兴, en: Wuxing }, coord: [120.09, 30.89], kind: town, rank: 2, note: { zh: 今湖州, en: Present-day Huzhou } }
+  - { id: changzhou, name: { zh: 常州, en: Changzhou }, coord: [119.95, 31.78], kind: city, rank: 3 }
+  - { id: wuxi, name: { zh: 无锡, en: Wuxi }, coord: [120.3, 31.57], kind: city, rank: 3 }
+  - { id: langxi, name: { zh: 郎溪, en: Langxi }, coord: [119.18, 31.13], kind: town, rank: 3 }
+  - { id: guangde, name: { zh: 广德, en: Guangde }, coord: [119.42, 30.89], kind: town, rank: 3 }
+  - { id: digang, name: { zh: 荻港, en: Digang }, coord: [117.98, 31.13], kind: town, rank: 3 }
+  - { id: pukou, name: { zh: 浦口, en: Pukou }, coord: [118.62, 32.08], kind: town, rank: 3 }
+  - { id: badoushan, name: { zh: 笆斗山江面, en: Badoushan reach }, coord: [118.92, 32.17], kind: landmark, rank: 3, note: { zh: 海军第二舰队起义处, en: Where the Second Fleet defected } }
+  - { id: quzhou, name: { zh: 衢州, en: Quzhou }, coord: [118.87, 28.97], kind: city, rank: 2 }
+movements:
+  - id: central-crossing
+    side: pla
+    kind: attack
+    label: { zh: 中集团率先渡江, en: Central Group crosses first }
+    path:
+      - [117.95, 31.45, 1949-04-20T20:00]
+      - [118.02, 31.1, 1949-04-21T06:00]
+  - id: east-crossing
+    side: pla
+    kind: attack
+    label: { zh: 东集团强渡, en: Eastern Group crosses }
+    path:
+      - [120.12, 32.2, 1949-04-21T19:00]
+      - [120.25, 31.95, 1949-04-22T06:00]
+  - id: west-crossing
+    side: pla
+    kind: attack
+    label: { zh: 西集团渡江, en: Western Group crosses }
+    path:
+      - [116.85, 30.55, 1949-04-21T17:00]
+      - [117.05, 30.25, 1949-04-22T06:00]
+  - id: nanjing-entry
+    side: pla
+    kind: advance
+    widthKm: 3
+    label: { zh: 第35军进入南京, en: 35th Corps enters Nanjing }
+    path:
+      - [118.6, 32.1, 1949-04-23T16:00]
+      - [118.78, 32.05, 1949-04-24T02:00]
+  - id: central-drive
+    side: pla
+    kind: encircle
+    label: { zh: 中集团东进, en: Central Group drives east }
+    path:
+      - [118.05, 31.05, 1949-04-21T06:00]
+      - [118.75, 30.95, 1949-04-24]
+      - [119.3, 30.95, 1949-04-26]
+      - [120.0, 30.9, 1949-04-27]
+  - id: east-drive
+    side: pla
+    kind: encircle
+    label: { zh: 东集团南下, en: Eastern Group drives south }
+    path:
+      - [120.25, 31.9, 1949-04-22T06:00]
+      - [119.95, 31.75, 1949-04-23]
+      - [119.82, 31.36, 1949-04-25]
+      - [120.07, 30.97, 1949-04-27]
+  - id: nationalist-retreat-south
+    side: nra
+    kind: retreat
+    label: { zh: 南京、镇江守军南撤, en: Nanjing and Zhenjiang garrisons fall back }
+    path:
+      - [118.95, 32.0, 1949-04-22T12:00]
+      - [119.45, 31.45, 1949-04-25]
+      - [119.3, 31.05, 1949-04-27]
+  - id: nationalist-retreat-shanghai
+    side: nra
+    kind: retreat
+    label: { zh: 汤恩伯部退守上海, en: Tang Enbo withdraws to Shanghai }
+    path:
+      - [119.6, 32.1, 1949-04-22]
+      - [120.4, 31.55, 1949-04-24]
+      - [121.2, 31.3, 1949-04-27]
+  - id: west-drive
+    side: pla
+    kind: advance
+    label: { zh: 西集团挺进浙赣线, en: Western Group strikes for the Zhejiang–Jiangxi railway }
+    path:
+      - [117.05, 30.2, 1949-04-22T06:00]
+      - [117.7, 29.75, 1949-04-27]
+      - [118.35, 29.3, 1949-05-01]
+      - [118.85, 29.05, 1949-05-05]
+  - id: hangzhou-advance
+    side: pla
+    kind: advance
+    label: { zh: 第7兵团进占杭州, en: 7th Army Group takes Hangzhou }
+    path:
+      - [120.05, 30.85, 1949-04-30]
+      - [120.16, 30.33, 1949-05-03]
+  - id: shanghai-north
+    side: pla
+    kind: attack
+    label: { zh: 第10兵团攻吴淞, en: 10th Army Group attacks Wusong }
+    path:
+      - [121.05, 31.5, 1949-05-12]
+      - [121.45, 31.38, 1949-05-27]
+  - id: shanghai-south
+    side: pla
+    kind: attack
+    label: { zh: 第9兵团攻浦东、市区, en: 9th Army Group attacks Pudong and the city }
+    path:
+      - [120.75, 30.75, 1949-05-12]
+      - [121.3, 31.05, 1949-05-20]
+      - [121.5, 31.22, 1949-05-27]
+zones:
+  - id: central-bridgehead
+    side: pla
+    label: { zh: 中集团登陆场, en: Central Group bridgehead }
+    until: 1949-04-27
+    keyframes:
+      - at: 1949-04-21T06:00
+        polygon: [[117.85, 31.2], [118.3, 31.32], [118.3, 31.0], [117.85, 30.95]]
+      - at: 1949-04-24
+        polygon: [[117.6, 31.05], [118.4, 31.38], [118.95, 30.75], [117.8, 30.6]]
+  - id: east-bridgehead
+    side: pla
+    label: { zh: 东集团登陆场, en: Eastern Group bridgehead }
+    until: 1949-04-27
+    keyframes:
+      - at: 1949-04-22T06:00
+        polygon: [[120.05, 32.02], [120.5, 31.98], [120.5, 31.8], [120.05, 31.82]]
+      - at: 1949-04-25
+        polygon: [[119.5, 32.2], [120.6, 31.95], [120.5, 31.35], [119.6, 31.3]]
+  - id: west-bridgehead
+    side: pla
+    label: { zh: 西集团登陆场, en: Western Group bridgehead }
+    until: 1949-04-27
+    keyframes:
+      - at: 1949-04-22T06:00
+        polygon: [[116.7, 30.3], [117.35, 30.62], [117.4, 30.35], [116.75, 30.1]]
+      - at: 1949-04-25
+        polygon: [[116.3, 29.85], [117.75, 30.9], [117.95, 30.2], [116.6, 29.6]]
+  - id: south-of-yangtze
+    side: pla
+    label: { zh: 解放军控制的江南地区, en: PLA-held area south of the Yangtze }
+    keyframes:
+      - at: 1949-04-27
+        polygon: [[116.2, 29.75], [117.05, 30.5], [117.8, 30.95], [118.38, 31.35], [118.8, 32.1], [119.45, 32.22], [120.3, 31.95], [120.4, 31.5], [120.1, 30.85], [119.2, 30.85], [118.3, 29.8], [117.2, 29.4]]
+      - at: 1949-05-05
+        polygon: [[116.2, 29.75], [117.05, 30.5], [117.8, 30.95], [118.38, 31.35], [118.8, 32.1], [119.45, 32.22], [120.3, 31.95], [120.8, 31.6], [120.6, 30.6], [120.2, 30.15], [118.9, 28.95], [116.8, 28.6]]
+      - at: 1949-05-27
+        polygon: [[116.2, 29.75], [117.05, 30.5], [117.8, 30.95], [118.38, 31.35], [118.8, 32.1], [119.45, 32.22], [120.3, 31.95], [121.85, 31.55], [121.9, 30.9], [120.2, 30.1], [118.9, 28.95], [116.8, 28.6]]
+phases:
+  - at: 1949-04-20T20:00
+    title: { zh: 中集团率先渡江, en: The Central Group crosses first }
+    text:
+      zh: 4月20日晚，第三野战军中集团第7、第9兵团在裕溪口至枞阳段率先发起渡江，千帆竞发，当夜突破国民党军江防，在繁昌、铜陵一带登上南岸。
+      en: On the evening of 20 April the Third Field Army's Central Group, the 7th and 9th Army Groups, launched the first crossing between Yuxikou and Zongyang. Hundreds of junks crossed under fire, broke the Nationalist defences overnight and landed around Fanchang and Tongling.
+    camera: { lon: 118.0, lat: 29.85, height: 220000, heading: 0, pitch: -55 }
+    sources: [{ ref: jfzzs5, loc: { zh: 渡江战役, en: Yangtze Crossing Campaign } }]
+  - at: 1949-04-21T17:00
+    title: { zh: 东、西集团全线渡江, en: Crossings along the whole front }
+    text:
+      zh: 4月21日，毛泽东、朱德发布《向全国进军的命令》。当日黄昏，西集团第二野战军在枞阳至望江段、东集团在扬中至张黄港段同时渡江；江阴要塞守军起义，封锁了江阴江面。
+      en: On 21 April Mao Zedong and Zhu De issued the Order to the Army for the Country-Wide Advance. That evening the Second Field Army's Western Group crossed between Zongyang and Wangjiang and the Eastern Group between Yangzhong and Zhanghuanggang, while the Jiangyin Fortress garrison defected and closed the river there.
+    camera: { lon: 119.0, lat: 28.6, height: 520000, heading: 0, pitch: -60 }
+    sources: [{ ref: maoxuan4, loc: { zh: 向全国进军的命令, en: Order to the Army for the Country-Wide Advance } }, { ref: jfzzs5 }]
+  - at: 1949-04-23T16:00
+    title: { zh: 解放南京, en: The fall of Nanjing }
+    text:
+      zh: 国民党军全线南撤，海军第二舰队在南京笆斗山江面起义。4月23日夜，第8兵团第35军由浦口渡江进入南京，次日占领总统府，统治中国22年的国民党政权宣告覆灭。
+      en: As the Nationalists fell back, the Navy's Second Fleet defected off Badoushan near Nanjing. On the night of 23 April the 35th Corps crossed from Pukou into Nanjing and took the Presidential Palace the next day, ending 22 years of Nationalist rule from the capital.
+    camera: { lon: 118.8, lat: 31.6, height: 60000, heading: 0, pitch: -50 }
+    sources: [{ ref: jfzzs5 }]
+  - at: 1949-04-25
+    title: { zh: 东西对进，合围郎广, en: Pincers close on Langxi and Guangde }
+    text:
+      zh: 东集团沿太湖西侧南下，中集团经宣城向东疾进，于4月27日在吴兴会师，将南撤的国民党军5个军合围于郎溪、广德山区，至29日基本歼灭。
+      en: The Eastern Group swept south past the west side of Lake Tai while the Central Group raced east through Xuancheng. They met at Wuxing on 27 April, trapping five retreating Nationalist corps in the hills around Langxi and Guangde, largely destroyed by the 29th.
+    camera: { lon: 119.5, lat: 29.2, height: 420000, heading: 0, pitch: -62 }
+    sources: [{ ref: suyuhuiyilu, loc: { zh: 渡江战役, en: The Yangtze crossing } }]
+  - at: 1949-05-03
+    title: { zh: 解放杭州，控制浙赣线, en: Hangzhou and the Zhejiang–Jiangxi railway }
+    text:
+      zh: 第7兵团5月3日进占杭州；西集团沿皖南、赣东北山地挺进，5月上旬控制浙赣铁路一线，切断了国民党军南逃的通道。
+      en: The 7th Army Group entered Hangzhou on 3 May. The Western Group pushed through the hills of southern Anhui and north-eastern Jiangxi and by early May held the Zhejiang–Jiangxi railway, cutting the Nationalists' route south.
+    camera: { lon: 119.3, lat: 27.8, height: 360000, heading: 0, pitch: -58 }
+    sources: [{ ref: jfzzs5 }]
+  - at: 1949-05-12
+    title: { zh: 上海战役, en: The Shanghai campaign }
+    text:
+      zh: 5月12日，第9、第10兵团从南北两翼进攻上海外围，先夺吴淞、浦东要点以断守军海上退路，再攻市区，并尽量避免使用重炮以保全城市。5月27日上海解放。
+      en: From 12 May the 9th and 10th Army Groups attacked Shanghai's outer defences from north and south, first seizing Wusong and Pudong to cut the garrison's escape by sea, then entering the city while largely avoiding heavy artillery to spare it. Shanghai fell on 27 May.
+    camera: { lon: 121.25, lat: 30.25, height: 150000, heading: 0, pitch: -55 }
+    sources: [{ ref: jfzzs5 }, { ref: suyuhuiyilu }]
+  - at: 1949-06-02
+    title: { zh: 战役结束, en: End of the campaign }
+    text:
+      zh: 6月2日解放崇明岛，渡江战役结束。解放军歼灭国民党军43万余人，解放了南京、上海、杭州、武汉等大城市和苏南、皖南、浙江大部及江西、湖北部分地区。
+      en: With Chongming Island taken on 2 June the campaign ended. The PLA had put more than 430,000 Nationalist troops out of action and taken Nanjing, Shanghai, Hangzhou and Wuhan along with southern Jiangsu and Anhui, most of Zhejiang and parts of Jiangxi and Hubei.
+    camera: { lon: 119.2, lat: 27.3, height: 900000, heading: 0, pitch: -65 }
+    sources: [{ ref: jfzzs5 }]
+sources:
+  - { ref: jfzzs5, loc: { zh: 渡江战役, en: Yangtze Crossing Campaign } }
+  - { ref: maoxuan4, loc: { zh: 向全国进军的命令, en: Order to the Army for the Country-Wide Advance } }
+  - { ref: suyuhuiyilu }

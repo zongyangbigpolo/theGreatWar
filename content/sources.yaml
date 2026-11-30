@@ -20,3 +20,18 @@
   author: { zh: 日本防卫厅防卫研修所战史室, en: "Japan Defense Agency, War History Office" }
   publisher: { zh: 朝云新闻社, en: Asagumo Shimbunsha }
   year: 1976
+- id: jfzzs5
+  title: { zh: 中国人民解放军全国解放战争史（第五卷）, en: "History of the PLA's National War of Liberation, Vol. 5" }
+  author: { zh: 军事科学院军事历史研究部, en: "Academy of Military Science, Military History Department" }
+  publisher: { zh: 军事科学出版社, en: Military Science Publishing House }
+  year: 1997
+- id: suyuhuiyilu
+  title: { zh: 粟裕战争回忆录, en: "Su Yu's War Memoirs" }
+  author: { zh: 粟裕, en: Su Yu }
+  publisher: { zh: 解放军出版社, en: PLA Press }
+  year: 1988
+- id: maoxuan4
+  title: { zh: 毛泽东选集（第四卷）, en: "Selected Works of Mao Zedong, Vol. 4" }
+  author: { zh: 毛泽东, en: Mao Zedong }
+  publisher: { zh: 人民出版社, en: People's Publishing House }
+  year: 1991

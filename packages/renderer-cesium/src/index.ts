@@ -180,10 +180,12 @@ export class CesiumRenderer implements BattleRenderer {
 
     for (const p of scene.places) {
       const style = PLACE_STYLE[p.rank] ?? PLACE_STYLE[2]!;
+      const isFeature = p.kind === 'river' || p.kind === 'mountain';
       const entity = this.add({
         id: `place:${p.id}`,
         position: Cartesian3.fromDegrees(p.coord[0], p.coord[1]),
         point: {
+          show: !isFeature,
           pixelSize: style.pixelSize,
           color: p.kind === 'hq' ? Color.fromCssColorString('#f5c542') : Color.fromCssColorString('#f4efe3'),
           outlineColor: Color.fromCssColorString('#2b2b2b'),
@@ -194,13 +196,13 @@ export class CesiumRenderer implements BattleRenderer {
         },
         label: {
           text: '',
-          font: style.font,
-          fillColor: Color.fromCssColorString('#fdf8ec'),
+          font: isFeature ? style.font.replace(/^\d+ /, 'italic 500 ') : style.font,
+          fillColor: Color.fromCssColorString(p.kind === 'river' ? '#cfe6ff' : '#fdf8ec'),
           outlineColor: Color.fromCssColorString('#1b1b1b'),
           outlineWidth: 3,
           style: LabelStyle.FILL_AND_OUTLINE,
-          verticalOrigin: VerticalOrigin.BOTTOM,
-          pixelOffset: new Cartesian2(0, -10),
+          verticalOrigin: isFeature ? VerticalOrigin.CENTER : VerticalOrigin.BOTTOM,
+          pixelOffset: new Cartesian2(0, isFeature ? 0 : -10),
           heightReference: HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           distanceDisplayCondition: new DistanceDisplayCondition(0, style.far),

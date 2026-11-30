@@ -17,8 +17,9 @@
 | 战役 | 时间 |
 | --- | --- |
 | 台儿庄战役 | 1938年3月23日—4月7日 |
+| 渡江战役 | 1949年4月20日—6月2日 |
 
-计划中：渡江战役、抗美援朝。
+计划中：抗美援朝。
 
 ### 使用
 
@@ -65,7 +66,7 @@ Replay battles on a 3D globe: scrub the timeline to watch attacks, flanking move
 
 **Live site**: <https://zongyangbigpolo.github.io/theGreatWar/>
 
-**Battles**: Battle of Tai'erzhuang (23 Mar – 7 Apr 1938). Coming next: the Yangtze River Crossing Campaign and the Korean War.
+**Battles**: Battle of Tai'erzhuang (23 Mar – 7 Apr 1938); Yangtze River Crossing Campaign (20 Apr – 2 Jun 1949). Coming next: the Korean War.
 
 ### Usage
 

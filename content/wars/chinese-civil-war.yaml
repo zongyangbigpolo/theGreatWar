@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schema/war.schema.json
+id: chinese-civil-war
+name: { zh: 解放战争, en: Chinese Civil War }
+summary:
+  zh: 1946年6月全面内战爆发至1949年中华人民共和国成立前后，中国共产党领导的人民解放军与国民党政府军之间的战争，又称第二次国共内战。
+  en: The war between the Communist-led People's Liberation Army and the Nationalist government forces, from the outbreak of full-scale civil war in June 1946 to the founding of the People's Republic in 1949.
+period: { start: 1946-06-26, end: 1949-10-01 }
+battles:
+  - 1949-yangtze-crossing
