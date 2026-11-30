@@ -18,8 +18,9 @@
 | --- | --- |
 | 台儿庄战役 | 1938年3月23日—4月7日 |
 | 渡江战役 | 1949年4月20日—6月2日 |
-
-计划中：抗美援朝。
+| 抗美援朝：五次战役与停战 | 1950年10月19日—1953年7月27日 |
+| 长津湖战役 | 1950年11月27日—12月24日 |
+| 上甘岭战役 | 1952年10月14日—11月25日 |
 
 ### 使用
 
@@ -66,7 +67,7 @@ Replay battles on a 3D globe: scrub the timeline to watch attacks, flanking move
 
 **Live site**: <https://zongyangbigpolo.github.io/theGreatWar/>
 
-**Battles**: Battle of Tai'erzhuang (23 Mar – 7 Apr 1938); Yangtze River Crossing Campaign (20 Apr – 2 Jun 1949). Coming next: the Korean War.
+**Battles**: Battle of Tai'erzhuang (23 Mar – 7 Apr 1938); Yangtze River Crossing Campaign (20 Apr – 2 Jun 1949); Korean War: the Five Campaigns and the Armistice (1950–1953); Battle of Chosin Reservoir (27 Nov – 24 Dec 1950); Battle of Triangle Hill (14 Oct – 25 Nov 1952).
 
 ### Usage
 

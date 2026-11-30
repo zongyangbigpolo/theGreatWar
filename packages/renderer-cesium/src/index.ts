@@ -126,7 +126,7 @@ export class CesiumRenderer implements BattleRenderer {
             const ring = zoneRingAt(zone, this.t);
             return ring ? new PolygonHierarchy(toCartesians(ring)) : undefined;
           }, false),
-          material: new ColorMaterialProperty(color.withAlpha(0.32)),
+          material: new ColorMaterialProperty(color.withAlpha(0.42)),
         },
         polyline: {
           positions: new CallbackProperty(() => {

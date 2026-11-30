@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../schema/war.schema.json
+id: korean-war
+name: { zh: 抗美援朝战争, en: Korean War }
+summary:
+  zh: 朝鲜战争于1950年6月25日爆发。同年10月19日中国人民志愿军入朝参战，与朝鲜人民军共同对抗以美军为首的“联合国军”，经五次战役将战线稳定在三八线附近，此后边打边谈，1953年7月27日签订停战协定。
+  en: The Korean War broke out on 25 June 1950. On 19 October the Chinese People's Volunteers entered Korea and, with the Korean People's Army, fought the US-led United Nations Command. After five major campaigns the front settled near the 38th parallel; fighting continued alongside truce talks until the Armistice of 27 July 1953.
+period: { start: 1950-10-19, end: 1953-07-27 }
+battles:
+  - 1950-korean-war-overview
+  - 1950-changjin-lake
+  - 1952-shangganling

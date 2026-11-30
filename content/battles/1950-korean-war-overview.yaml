@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=../../schema/battle.schema.json
+id: 1950-korean-war-overview
+war: korean-war
+name: { zh: 抗美援朝：五次战役与停战, en: "Korean War: The Five Campaigns and the Armistice" }
+location: { zh: 朝鲜半岛, en: Korean Peninsula }
+summary:
+  zh: 从志愿军入朝到停战协定签字的战争全程。前五次战役是大规模运动战，战线在鸭绿江、清川江与北纬37度线之间往返推移；1951年夏战线稳定在三八线附近，转入边打边谈的阵地战，直至1953年7月27日停战。
+  en: The war from the Chinese People's Volunteers' entry to the Armistice. Five campaigns of mobile warfare swept the front between the Yalu, the Chongchon and the 37th parallel; from mid-1951 the line settled near the 38th parallel and both sides fought from fixed positions while negotiating, until the Armistice of 27 July 1953.
+period: { start: 1950-10-19, end: 1953-07-27 }
+camera: { lon: 127.5, lat: 34.65, height: 1350000, heading: 0, pitch: -72 }
+note:
+  zh: 示意图：战线与部队行动依据文献概略绘制，控制区为大致范围，不代表精确位置。
+  en: "Schematic: front lines and movements are approximated from the sources; controlled areas are indicative only."
+sides:
+  - id: cpv
+    name: { zh: 中国人民志愿军、朝鲜人民军, en: Chinese People's Volunteers and Korean People's Army }
+    short: { zh: 中朝军队, en: Chinese & North Korean forces }
+    color: "#c0392b"
+  - id: un
+    name: { zh: “联合国军”、韩国军, en: UN Command and ROK Army }
+    short: { zh: “联合国军”, en: UN Command }
+    color: "#2f6db5"
+commanders:
+  - { side: cpv, name: { zh: 彭德怀, en: Peng Dehuai }, role: { zh: 志愿军司令员兼政治委员, en: "Commander and Political Commissar, CPV" } }
+  - { side: cpv, name: { zh: 邓华, en: Deng Hua }, role: { zh: 志愿军副司令员, en: "Deputy Commander, CPV" } }
+  - { side: un, name: { zh: 麦克阿瑟, en: Douglas MacArthur }, role: { zh: “联合国军”总司令（至1951年4月）, en: "Commander-in-Chief, UN Command (to April 1951)" } }
+  - { side: un, name: { zh: 李奇微, en: Matthew Ridgway }, role: { zh: 美第8集团军司令，后任“联合国军”总司令, en: "Commander, US Eighth Army; later UN Commander" } }
+  - { side: un, name: { zh: 范弗里特, en: James Van Fleet }, role: { zh: 美第8集团军司令（1951年4月起）, en: "Commander, US Eighth Army (from April 1951)" } }
+result:
+  zh: 1953年7月27日在板门店签订《朝鲜停战协定》，军事分界线大致沿三八线附近的实际接触线划定。
+  en: The Korean Armistice Agreement was signed at Panmunjom on 27 July 1953; the military demarcation line followed the line of contact near the 38th parallel.
+places:
+  - { id: yalu, name: { zh: 鸭绿江, en: Yalu River }, coord: [125.0, 40.55], kind: river, rank: 1 }
+  - { id: chongchon, name: { zh: 清川江, en: Chongchon River }, coord: [125.75, 39.62], kind: river, rank: 2 }
+  - { id: dandong, name: { zh: 安东（今丹东）, en: "Andong (now Dandong)" }, coord: [124.38, 40.13], kind: city, rank: 2 }
+  - { id: pyongyang, name: { zh: 平壤, en: Pyongyang }, coord: [125.75, 39.02], kind: city, rank: 1 }
+  - { id: seoul, name: { zh: 汉城（今首尔）, en: Seoul }, coord: [126.98, 37.57], kind: city, rank: 1 }
+  - { id: unsan, name: { zh: 云山, en: Unsan }, coord: [125.86, 39.95], kind: town, rank: 3 }
+  - { id: chosin, name: { zh: 长津湖, en: Chosin Reservoir }, coord: [127.25, 40.47], kind: landmark, rank: 2 }
+  - { id: hungnam, name: { zh: 兴南, en: Hungnam }, coord: [127.62, 39.83], kind: town, rank: 3 }
+  - { id: hoengseong, name: { zh: 横城, en: Hoengseong }, coord: [127.98, 37.49], kind: town, rank: 3 }
+  - { id: kaesong, name: { zh: 开城, en: Kaesong }, coord: [126.55, 37.97], kind: town, rank: 2 }
+  - { id: panmunjom, name: { zh: 板门店, en: Panmunjom }, coord: [126.68, 37.96], kind: landmark, rank: 2 }
+  - { id: shangganling, name: { zh: 上甘岭, en: Sanggam-ryong (Triangle Hill) }, coord: [127.47, 38.32], kind: mountain, rank: 3 }
+  - { id: busan, name: { zh: 釜山, en: Busan }, coord: [129.04, 35.1], kind: city, rank: 2 }
+movements:
+  - id: cpv-enter
+    side: cpv
+    kind: advance
+    label: { zh: 志愿军跨过鸭绿江, en: The CPV crosses the Yalu }
+    path:
+      - [124.6, 40.3, 1950-10-19]
+      - [125.3, 40.35, 1950-10-23]
+  - id: first-west
+    side: cpv
+    kind: attack
+    label: { zh: 第一次战役·西线, en: "First Campaign, west" }
+    path:
+      - [125.4, 40.45, 1950-10-25]
+      - [125.85, 40.1, 1950-11-01]
+      - [125.8, 39.7, 1950-11-05]
+  - id: first-east
+    side: cpv
+    kind: attack
+    label: { zh: 黄草岭阻击, en: Holding at Huangcaoling }
+    path:
+      - [127.1, 40.75, 1950-10-25]
+      - [127.35, 40.25, 1950-11-05]
+  - id: second-west
+    side: cpv
+    kind: attack
+    label: { zh: 第二次战役·清川江, en: "Second Campaign, Chongchon" }
+    path:
+      - [126.0, 40.0, 1950-11-25]
+      - [126.0, 39.5, 1950-11-30]
+      - [125.8, 39.05, 1950-12-06]
+  - id: second-east
+    side: cpv
+    kind: encircle
+    label: { zh: 长津湖, en: Chosin Reservoir }
+    path:
+      - [126.95, 40.75, 1950-11-27]
+      - [127.25, 40.45, 1950-12-01]
+      - [127.55, 39.95, 1950-12-12]
+  - id: un-retreat-west
+    side: un
+    kind: retreat
+    label: { zh: “联合国军”撤至三八线, en: UN forces fall back to the 38th parallel }
+    path:
+      - [125.75, 39.55, 1950-11-29]
+      - [125.8, 39.0, 1950-12-05]
+      - [126.75, 37.95, 1950-12-24]
+  - id: un-hungnam
+    side: un
+    kind: retreat
+    label: { zh: 兴南撤退, en: Hungnam evacuation }
+    path:
+      - [127.3, 40.4, 1950-12-01]
+      - [127.62, 39.83, 1950-12-12]
+      - [128.8, 38.5, 1950-12-18]
+      - [129.4, 35.6, 1950-12-24]
+  - id: third
+    side: cpv
+    kind: attack
+    label: { zh: 第三次战役·突破三八线, en: "Third Campaign: across the 38th parallel" }
+    path:
+      - [127.0, 38.15, 1950-12-31]
+      - [127.0, 37.6, 1951-01-04]
+      - [127.2, 37.15, 1951-01-08]
+  - id: fourth-un
+    side: un
+    kind: attack
+    label: { zh: “联合国军”北进, en: UN counter-offensive }
+    path:
+      - [127.2, 37.0, 1951-01-25]
+      - [127.05, 37.55, 1951-03-14]
+      - [127.2, 38.0, 1951-04-21]
+  - id: fourth-hoengseong
+    side: cpv
+    kind: attack
+    label: { zh: 横城反击, en: Hoengseong counter-attack }
+    path:
+      - [128.15, 37.8, 1951-02-11]
+      - [127.98, 37.47, 1951-02-13]
+  - id: fifth-west
+    side: cpv
+    kind: attack
+    label: { zh: 第五次战役·第一阶段, en: "Fifth Campaign, first phase" }
+    path:
+      - [127.1, 38.3, 1951-04-22]
+      - [127.0, 37.78, 1951-04-29]
+  - id: fifth-east
+    side: cpv
+    kind: attack
+    label: { zh: 第五次战役·第二阶段, en: "Fifth Campaign, second phase" }
+    path:
+      - [128.2, 38.15, 1951-05-16]
+      - [128.3, 37.6, 1951-05-21]
+  - id: fifth-un
+    side: un
+    kind: attack
+    label: { zh: “联合国军”反扑, en: UN counter-attack }
+    path:
+      - [127.6, 37.55, 1951-05-22]
+      - [127.55, 38.2, 1951-06-10]
+zones:
+  - id: south-of-front
+    side: un
+    label: { zh: “联合国军”控制区, en: UN Command-held area }
+    keyframes:
+      - at: 1950-10-25
+        polygon: [[124.55, 39.9], [125.4, 40.05], [126.0, 40.1], [126.8, 40.0], [127.4, 40.05], [128.4, 40.6], [129.6, 41.0], [129.1, 40.6], [127.65, 39.8], [127.5, 39.1], [128.6, 38.4], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.45], [125.4, 38.0], [125.2, 38.8]]
+      - at: 1950-11-05
+        polygon: [[124.9, 39.62], [125.5, 39.65], [126.0, 39.75], [126.8, 39.85], [127.35, 40.2], [128.4, 40.85], [129.7, 41.35], [129.1, 40.6], [127.65, 39.8], [127.5, 39.1], [128.6, 38.4], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.45], [125.4, 38.0], [125.2, 38.8]]
+      - at: 1950-11-24
+        polygon: [[124.85, 39.72], [125.55, 39.85], [126.0, 39.95], [126.8, 40.05], [127.3, 40.5], [128.3, 41.35], [129.8, 41.8], [129.1, 40.6], [127.65, 39.8], [127.5, 39.1], [128.6, 38.4], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.45], [125.4, 38.0], [125.2, 38.8]]
+      - at: 1950-12-24
+        polygon: [[126.15, 37.75], [126.7, 38.0], [127.1, 38.1], [127.6, 38.1], [128.1, 38.2], [128.4, 38.3], [128.6, 38.45], [128.75, 38.2], [128.95, 37.9], [129.1, 37.6], [129.3, 37.2], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.5, 37.6]]
+      - at: 1951-01-08
+        polygon: [[126.85, 36.98], [127.2, 37.1], [127.6, 37.2], [128.0, 37.3], [128.4, 37.15], [128.85, 37.3], [129.3, 37.4], [129.35, 37.1], [129.4, 36.8], [129.42, 36.5], [129.44, 36.2], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.5, 36.75], [126.6, 36.85], [126.75, 36.93]]
+      - at: 1951-03-14
+        polygon: [[126.75, 37.55], [127.0, 37.6], [127.4, 37.65], [127.8, 37.6], [128.2, 37.55], [128.6, 37.6], [128.9, 37.8], [129.0, 37.65], [129.15, 37.45], [129.3, 37.2], [129.4, 36.7], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.65, 37.45]]
+      - at: 1951-04-21
+        polygon: [[126.6, 37.75], [126.95, 37.95], [127.3, 38.1], [127.7, 38.15], [128.1, 38.2], [128.5, 38.3], [128.65, 38.45], [128.75, 38.2], [128.95, 37.9], [129.1, 37.6], [129.3, 37.2], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.55, 37.55]]
+      - at: 1951-04-29
+        polygon: [[126.7, 37.7], [127.0, 37.75], [127.3, 37.85], [127.7, 37.9], [128.1, 37.9], [128.4, 38.0], [128.6, 38.2], [128.75, 38.0], [128.95, 37.85], [129.1, 37.6], [129.3, 37.2], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.55, 37.55]]
+      - at: 1951-05-21
+        polygon: [[126.7, 37.75], [127.0, 37.85], [127.3, 37.9], [127.7, 37.85], [128.2, 37.5], [128.5, 37.65], [128.7, 37.9], [128.85, 37.75], [129.05, 37.5], [129.25, 37.25], [129.35, 36.9], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.55, 37.55]]
+      - at: 1951-06-10
+        polygon: [[126.65, 37.8], [126.95, 38.05], [127.3, 38.25], [127.7, 38.3], [128.1, 38.3], [128.45, 38.35], [128.55, 38.6], [128.75, 38.2], [128.95, 37.9], [129.1, 37.6], [129.3, 37.2], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.55, 37.55]]
+      - at: 1953-07-27
+        polygon: [[126.6, 37.75], [126.85, 37.97], [127.1, 38.1], [127.4, 38.3], [127.8, 38.3], [128.2, 38.3], [128.4, 38.6], [128.75, 38.2], [128.95, 37.9], [129.1, 37.6], [129.3, 37.2], [129.45, 36.0], [129.35, 35.15], [128.2, 34.85], [126.5, 34.6], [126.3, 35.6], [126.55, 36.7], [126.6, 37.0], [126.65, 37.3], [126.55, 37.55]]
+  - id: north-of-front
+    side: cpv
+    label: { zh: 中朝军队控制区, en: Chinese and North Korean-held area }
+    keyframes:
+      - at: 1950-10-25
+        polygon: [[124.55, 39.9], [125.4, 40.05], [126.0, 40.1], [126.8, 40.0], [127.4, 40.05], [128.4, 40.6], [129.6, 41.0], [129.9, 41.9], [130.1, 42.05], [130.3, 42.15], [130.5, 42.25], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.4, 40.0], [124.45, 39.95], [124.5, 39.92]]
+      - at: 1950-11-05
+        polygon: [[124.9, 39.62], [125.5, 39.65], [126.0, 39.75], [126.8, 39.85], [127.35, 40.2], [128.4, 40.85], [129.7, 41.35], [129.9, 41.9], [130.1, 42.05], [130.3, 42.15], [130.5, 42.25], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.6, 39.85], [124.75, 39.75], [124.85, 39.68]]
+      - at: 1950-11-24
+        polygon: [[124.85, 39.72], [125.55, 39.85], [126.0, 39.95], [126.8, 40.05], [127.3, 40.5], [128.3, 41.35], [129.8, 41.8], [129.9, 41.9], [130.1, 42.05], [130.3, 42.15], [130.5, 42.25], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.55, 39.9], [124.7, 39.82], [124.8, 39.76]]
+      - at: 1950-12-24
+        polygon: [[126.15, 37.75], [126.7, 38.0], [127.1, 38.1], [127.6, 38.1], [128.1, 38.2], [128.4, 38.3], [128.6, 38.45], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+      - at: 1951-01-08
+        polygon: [[126.85, 36.98], [127.2, 37.1], [127.6, 37.2], [128.0, 37.3], [128.4, 37.15], [128.85, 37.3], [129.3, 37.4], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [126.4, 37.6]]
+      - at: 1951-03-14
+        polygon: [[126.75, 37.55], [127.0, 37.6], [127.4, 37.65], [127.8, 37.6], [128.2, 37.55], [128.6, 37.6], [128.9, 37.8], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+      - at: 1951-04-21
+        polygon: [[126.6, 37.75], [126.95, 37.95], [127.3, 38.1], [127.7, 38.15], [128.1, 38.2], [128.5, 38.3], [128.65, 38.45], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+      - at: 1951-04-29
+        polygon: [[126.7, 37.7], [127.0, 37.75], [127.3, 37.85], [127.7, 37.9], [128.1, 37.9], [128.4, 38.0], [128.6, 38.2], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+      - at: 1951-05-21
+        polygon: [[126.7, 37.75], [127.0, 37.85], [127.3, 37.9], [127.7, 37.85], [128.2, 37.5], [128.5, 37.65], [128.7, 37.9], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+      - at: 1951-06-10
+        polygon: [[126.65, 37.8], [126.95, 38.05], [127.3, 38.25], [127.7, 38.3], [128.1, 38.3], [128.45, 38.35], [128.55, 38.6], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+      - at: 1953-07-27
+        polygon: [[126.6, 37.75], [126.85, 37.97], [127.1, 38.1], [127.4, 38.3], [127.8, 38.3], [128.2, 38.3], [128.4, 38.6], [127.5, 39.15], [127.65, 39.8], [129.2, 40.7], [129.8, 41.8], [130.65, 42.3], [129.9, 42.95], [128.1, 41.95], [126.6, 41.65], [125.3, 40.65], [124.35, 40.05], [124.95, 39.6], [125.15, 38.75], [125.6, 38.0]]
+phases:
+  - at: 1950-10-19
+    title: { zh: 志愿军入朝, en: The Volunteers enter Korea }
+    text:
+      zh: “联合国军”越过三八线向中朝边境推进。10月19日黄昏，中国人民志愿军由彭德怀率领，从安东、长甸河口、辑安等处跨过鸭绿江秘密入朝。
+      en: As UN forces drove north of the 38th parallel toward the Chinese border, the Chinese People's Volunteers under Peng Dehuai crossed the Yalu in secret on the evening of 19 October from Andong, Changdian and Ji'an.
+    camera: { lon: 126.0, lat: 37.65, height: 450000, heading: 0, pitch: -60 }
+    sources: [{ ref: zyjzs }]
+  - at: 1950-10-25
+    title: { zh: 第一次战役, en: First Campaign }
+    text:
+      zh: 10月25日志愿军在两水洞与韩国军遭遇，打响入朝第一仗（此日后定为抗美援朝纪念日）。西线在云山等地重创美、韩军，东线在黄草岭阻击，至11月5日将对方逐回清川江以南。
+      en: On 25 October the CPV met ROK troops at Ryangsudong in its first engagement (later commemorated in China). In the west it mauled US and ROK units around Unsan while holding at Huangcaoling in the east, pushing UN forces back below the Chongchon by 5 November.
+    camera: { lon: 126.0, lat: 37.65, height: 450000, heading: 0, pitch: -60 }
+    sources: [{ ref: zyjzs }, { ref: appleman-naktong-yalu }]
+  - at: 1950-11-25
+    title: { zh: 第二次战役, en: Second Campaign }
+    text:
+      zh: “联合国军”发动“圣诞节前结束战争”攻势。志愿军诱敌深入后，西线在清川江两岸、东线在长津湖地区同时反击，12月6日收复平壤，“联合国军”退至三八线以南，东线美第10军经兴南从海上撤离。
+      en: As the UN Command launched its 'home by Christmas' offensive, the CPV lured it forward and struck back along the Chongchon in the west and at the Chosin Reservoir in the east. Pyongyang was retaken on 6 December; UN forces fell back below the 38th parallel and US X Corps evacuated by sea from Hungnam.
+    camera: { lon: 126.6, lat: 36.7, height: 600000, heading: 0, pitch: -62 }
+    sources: [{ ref: zyjzs }, { ref: mossman-ebb-flow }]
+  - at: 1950-12-31
+    title: { zh: 第三次战役, en: Third Campaign }
+    text:
+      zh: 12月31日中朝军队在三八线全线发起进攻，1951年1月4日进占汉城，至1月8日推进到北纬37度线附近后停止追击。
+      en: On 31 December the Chinese and North Korean armies attacked all along the 38th parallel, entered Seoul on 4 January 1951 and halted near the 37th parallel on 8 January.
+    camera: { lon: 127.3, lat: 35.35, height: 450000, heading: 0, pitch: -60 }
+    sources: [{ ref: zyjzs }, { ref: mossman-ebb-flow }]
+  - at: 1951-01-25
+    title: { zh: 第四次战役, en: Fourth Campaign }
+    text:
+      zh: 李奇微指挥“联合国军”发起大规模反攻。中朝军队西线坚守阻击、东线在横城实施反击，随后转入机动防御，3月14日撤出汉城，至4月21日战线回到三八线附近。
+      en: Under Ridgway the UN Command launched a major counter-offensive. The Chinese and North Korean forces held in the west and counter-attacked at Hoengseong in the east, then fell back in a mobile defence, leaving Seoul on 14 March; by 21 April the front was back near the 38th parallel.
+    camera: { lon: 127.3, lat: 35.35, height: 450000, heading: 0, pitch: -60 }
+    sources: [{ ref: zyjzs }, { ref: mossman-ebb-flow }]
+  - at: 1951-04-22
+    title: { zh: 第五次战役, en: Fifth Campaign }
+    text:
+      zh: 4月22日起志愿军先在西线、5月16日起在东线发起进攻，逼近汉城并突入韩国军防线；5月下旬“联合国军”反扑，6月10日战役结束，战线稳定在三八线附近。
+      en: The CPV attacked in the west from 22 April and in the east from 16 May, approaching Seoul and breaking into ROK lines. A UN counter-attack followed in late May; when the campaign ended on 10 June the front had settled near the 38th parallel.
+    camera: { lon: 127.3, lat: 35.35, height: 450000, heading: 0, pitch: -60 }
+    sources: [{ ref: zyjzs }, { ref: mossman-ebb-flow }]
+  - at: 1951-07-10
+    title: { zh: 边打边谈, en: Fighting while talking }
+    text:
+      zh: 7月10日停战谈判在开城开始，后移至板门店。此后双方依托坑道和野战工事进行阵地战，围绕要点高地反复争夺。
+      en: Armistice talks opened at Kaesong on 10 July and later moved to Panmunjom. Both sides fought from tunnels and field fortifications, contesting key hills again and again.
+    camera: { lon: 127.3, lat: 36.45, height: 350000, heading: 0, pitch: -62 }
+    sources: [{ ref: hermes-truce-tent }]
+  - at: 1952-10-14
+    title: { zh: 上甘岭战役, en: Battle of Triangle Hill (Sanggam-ryong) }
+    text:
+      zh: “联合国军”在金化以北的上甘岭地区发动“摊牌行动”，志愿军第15军依托坑道坚守43天，阵地最终未失。详见“上甘岭战役”。
+      en: The UN Command's Operation Showdown struck the hills north of Kimhwa. The CPV 15th Army held out from its tunnels for 43 days and kept the position. See the Battle of Triangle Hill for details.
+    camera: { lon: 127.46, lat: 37.6, height: 120000, heading: 0, pitch: -55 }
+    sources: [{ ref: zyjzs }, { ref: hermes-truce-tent }]
+  - at: 1953-07-27
+    title: { zh: 停战, en: Armistice }
+    text:
+      zh: 7月27日，《朝鲜停战协定》在板门店签字，当晚22时生效，抗美援朝战争结束。
+      en: The Korean Armistice Agreement was signed at Panmunjom on 27 July and took effect at 22:00 that night, ending the fighting.
+    camera: { lon: 127.5, lat: 34.65, height: 1350000, heading: 0, pitch: -72 }
+    sources: [{ ref: zyjzs }, { ref: hermes-truce-tent }]
+sources:
+  - { ref: zyjzs }
+  - { ref: appleman-naktong-yalu }
+  - { ref: mossman-ebb-flow }
+  - { ref: hermes-truce-tent }

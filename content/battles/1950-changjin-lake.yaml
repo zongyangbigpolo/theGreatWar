@@ -1,0 +1,212 @@
+# yaml-language-server: $schema=../../schema/battle.schema.json
+id: 1950-changjin-lake
+war: korean-war
+name: { zh: 长津湖战役, en: Battle of Chosin Reservoir }
+location: { zh: 朝鲜咸镜南道长津湖地区, en: "Chosin (Changjin) Reservoir, South Hamgyong, North Korea" }
+summary:
+  zh: 第二次战役东线作战。志愿军第9兵团在零下三十多度的严寒中隐蔽开进，将美第10军主力分割包围于长津湖周边的柳潭里、新兴里、下碣隅里、古土里等地。美陆战第1师向南突围，经黄草岭撤至咸兴、兴南后从海上撤离，志愿军收复朝鲜东北部。
+  en: The eastern operation of the Second Campaign. In temperatures below −30 °C the CPV 9th Army Group moved in undetected and cut US X Corps into pockets around the reservoir at Yudam-ni, Sinhung-ni, Hagaru-ri and Koto-ri. The 1st Marine Division fought its way south over Funchilin Pass to Hamhung and Hungnam and evacuated by sea, leaving north-eastern Korea to the Chinese and North Korean forces.
+period: { start: 1950-11-27, end: 1950-12-24T23:00 }
+precision: hour
+camera: { lon: 127.33, lat: 39.68, height: 90000, heading: 0, pitch: -55 }
+note:
+  zh: 示意图：部队路线与阵地范围依据文献概略绘制；双方伤亡统计口径不同、差异很大。
+  en: "Schematic: routes and perimeters are approximated from the sources; casualty figures differ widely between accounts."
+sides:
+  - id: cpv
+    name: { zh: 中国人民志愿军第9兵团, en: CPV 9th Army Group }
+    short: { zh: 志愿军, en: CPV }
+    color: "#c0392b"
+  - id: un
+    name: { zh: 美第10军, en: US X Corps }
+    short: { zh: 美军, en: US forces }
+    color: "#2f6db5"
+commanders:
+  - { side: cpv, name: { zh: 宋时轮, en: Song Shilun }, role: { zh: 第9兵团司令员兼政治委员, en: "Commander and Political Commissar, 9th Army Group" } }
+  - { side: un, name: { zh: 阿尔蒙德, en: Edward Almond }, role: { zh: 美第10军军长, en: "Commander, X Corps" } }
+  - { side: un, name: { zh: 史密斯, en: Oliver P. Smith }, role: { zh: 美陆战第1师师长, en: "Commander, 1st Marine Division" } }
+  - { side: un, name: { zh: 费斯, en: Don C. Faith }, role: { zh: 美第7步兵师第31团战斗队指挥官，12月2日阵亡, en: "Commander, 31st RCT (Task Force Faith); killed 2 December" } }
+forces:
+  - side: cpv
+    name: { zh: 第9兵团, en: 9th Army Group }
+    note: { zh: 第20、第27军担任主攻，第26军为预备队, en: "20th and 27th Armies attacking, 26th Army in reserve" }
+  - side: un
+    name: { zh: 美陆战第1师, en: 1st Marine Division }
+    note: { zh: 位于柳潭里、下碣隅里、古土里等地, en: "At Yudam-ni, Hagaru-ri and Koto-ri" }
+  - side: un
+    name: { zh: 美第7步兵师第31团战斗队, en: "31st Regimental Combat Team, 7th Infantry Division" }
+    note: { zh: 位于长津湖东岸新兴里, en: East of the reservoir near Sinhung-ni }
+result:
+  zh: 志愿军将美第10军逐出朝鲜东北部，美军于12月24日完成兴南海上撤退。双方均付出惨重代价，志愿军因严寒冻伤减员尤其严重。
+  en: The CPV drove US X Corps out of north-eastern Korea; the US completed its sea evacuation from Hungnam on 24 December. Both sides suffered heavily, the CPV especially from frostbite.
+casualties:
+  - side: un
+    text: { zh: 中方统计歼敌1.39万余人, en: "Chinese figures: over 13,900 UN troops put out of action" }
+  - side: cpv
+    text: { zh: 战斗伤亡和冻伤减员均十分严重，各方统计差异较大, en: Very heavy battle and cold-weather losses; figures vary widely }
+places:
+  - { id: reservoir, name: { zh: 长津湖, en: Chosin Reservoir }, coord: [127.28, 40.53], kind: river, rank: 1 }
+  - { id: yudam-ni, name: { zh: 柳潭里, en: Yudam-ni }, coord: [127.11, 40.48], kind: town, rank: 2 }
+  - { id: sinhung-ni, name: { zh: 新兴里, en: Sinhung-ni }, coord: [127.32, 40.49], kind: town, rank: 2 }
+  - { id: hagaru-ri, name: { zh: 下碣隅里, en: Hagaru-ri }, coord: [127.25, 40.39], kind: town, rank: 1 }
+  - { id: toktong, name: { zh: 德洞山口（死鹰岭）, en: Toktong Pass }, coord: [127.18, 40.43], kind: mountain, rank: 3 }
+  - { id: koto-ri, name: { zh: 古土里, en: Koto-ri }, coord: [127.3, 40.29], kind: town, rank: 2 }
+  - { id: funchilin, name: { zh: 黄草岭（水门桥）, en: Funchilin Pass }, coord: [127.35, 40.22], kind: mountain, rank: 3 }
+  - { id: chinhung-ni, name: { zh: 真兴里, en: Chinhung-ni }, coord: [127.38, 40.17], kind: town, rank: 3 }
+  - { id: hamhung, name: { zh: 咸兴, en: Hamhung }, coord: [127.54, 39.92], kind: city, rank: 1 }
+  - { id: hungnam, name: { zh: 兴南, en: Hungnam }, coord: [127.62, 39.83], kind: town, rank: 1 }
+movements:
+  - id: cpv-20th-west
+    side: cpv
+    kind: attack
+    widthKm: 1.3
+    label: { zh: 第20军攻柳潭里, en: 20th Army attacks Yudam-ni }
+    path:
+      - [126.95, 40.56, 1950-11-27T18:00]
+      - [127.08, 40.48, 1950-11-28T04:00]
+  - id: cpv-20th-road
+    side: cpv
+    kind: attack
+    widthKm: 1.3
+    label: { zh: 第20军切断公路, en: 20th Army cuts the road }
+    path:
+      - [127.08, 40.33, 1950-11-27T18:00]
+      - [127.22, 40.35, 1950-11-29]
+  - id: cpv-27th-east
+    side: cpv
+    kind: attack
+    widthKm: 1.3
+    label: { zh: 第27军围攻新兴里, en: 27th Army attacks Sinhung-ni }
+    path:
+      - [127.35, 40.68, 1950-11-27T18:00]
+      - [127.33, 40.51, 1950-11-28T04:00]
+  - id: faith-breakout
+    side: un
+    kind: retreat
+    widthKm: 0.9
+    label: { zh: 第31团战斗队突围被歼, en: Task Force Faith breaks out and is destroyed }
+    path:
+      - [127.32, 40.49, 1950-12-01T12:00]
+      - [127.29, 40.43, 1950-12-02T06:00]
+  - id: marines-yudam-hagaru
+    side: un
+    kind: retreat
+    widthKm: 0.9
+    label: { zh: 陆战队由柳潭里突围, en: Marines break out from Yudam-ni }
+    path:
+      - [127.11, 40.48, 1950-12-01T08:00]
+      - [127.18, 40.43, 1950-12-02T12:00]
+      - [127.24, 40.39, 1950-12-04T12:00]
+  - id: marines-hagaru-koto
+    side: un
+    kind: retreat
+    widthKm: 0.9
+    label: { zh: 下碣隅里撤往古土里, en: Hagaru-ri to Koto-ri }
+    path:
+      - [127.25, 40.38, 1950-12-06T06:00]
+      - [127.3, 40.3, 1950-12-07T18:00]
+  - id: marines-koto-hamhung
+    side: un
+    kind: retreat
+    widthKm: 0.9
+    label: { zh: 经黄草岭撤往咸兴, en: Over Funchilin Pass to Hamhung }
+    path:
+      - [127.3, 40.29, 1950-12-08T08:00]
+      - [127.35, 40.22, 1950-12-09T18:00]
+      - [127.38, 40.17, 1950-12-10T12:00]
+      - [127.53, 39.94, 1950-12-11T18:00]
+  - id: hungnam-evacuation
+    side: un
+    kind: retreat
+    widthKm: 0.9
+    label: { zh: 兴南海上撤退, en: Evacuation by sea from Hungnam }
+    path:
+      - [127.62, 39.82, 1950-12-12]
+      - [127.85, 39.7, 1950-12-18]
+      - [128.1, 39.55, 1950-12-24]
+  - id: cpv-pursuit
+    side: cpv
+    kind: advance
+    widthKm: 0.9
+    label: { zh: 志愿军追击至兴南, en: CPV follows to Hungnam }
+    path:
+      - [127.28, 40.32, 1950-12-08]
+      - [127.45, 40.05, 1950-12-14]
+      - [127.6, 39.85, 1950-12-24]
+zones:
+  - id: yudam-ni-perimeter
+    side: un
+    label: { zh: 柳潭里阵地, en: Yudam-ni perimeter }
+    until: 1950-12-02T12:00
+    keyframes:
+      - at: 1950-11-27
+        polygon: [[127.08, 40.5], [127.14, 40.5], [127.14, 40.46], [127.08, 40.46]]
+  - id: sinhung-ni-perimeter
+    side: un
+    label: { zh: 新兴里阵地, en: Sinhung-ni perimeter }
+    until: 1950-12-01T18:00
+    keyframes:
+      - at: 1950-11-27
+        polygon: [[127.3, 40.51], [127.345, 40.51], [127.345, 40.475], [127.3, 40.475]]
+  - id: hagaru-ri-perimeter
+    side: un
+    label: { zh: 下碣隅里阵地, en: Hagaru-ri perimeter }
+    until: 1950-12-07T12:00
+    keyframes:
+      - at: 1950-11-27
+        polygon: [[127.22, 40.41], [127.28, 40.41], [127.28, 40.37], [127.22, 40.37]]
+  - id: koto-ri-perimeter
+    side: un
+    label: { zh: 古土里阵地, en: Koto-ri perimeter }
+    until: 1950-12-09T12:00
+    keyframes:
+      - at: 1950-11-27
+        polygon: [[127.28, 40.305], [127.32, 40.305], [127.32, 40.275], [127.28, 40.275]]
+  - id: hungnam-beachhead
+    side: un
+    label: { zh: 兴南滩头阵地, en: Hungnam beachhead }
+    until: 1950-12-24T12:00
+    keyframes:
+      - at: 1950-12-11T18:00
+        polygon: [[127.45, 40.0], [127.7, 39.95], [127.72, 39.8], [127.5, 39.82]]
+      - at: 1950-12-23
+        polygon: [[127.57, 39.87], [127.66, 39.86], [127.67, 39.81], [127.58, 39.81]]
+phases:
+  - at: 1950-11-27T18:00
+    title: { zh: 突然发起攻击, en: The surprise attack }
+    text:
+      zh: 第9兵团冒着零下三十多度的严寒隐蔽开进到长津湖地区。11月27日夜，第20军向柳潭里，第27军向新兴里发起攻击，同时切断柳潭里、下碣隅里、古土里之间的公路，将美军分割成数块。
+      en: The 9th Army Group had marched into the Chosin area unseen in temperatures below −30 °C. On the night of 27 November the 20th Army struck Yudam-ni and the 27th Army Sinhung-ni, while other units cut the road between Yudam-ni, Hagaru-ri and Koto-ri, splitting the Americans into isolated pockets.
+    camera: { lon: 127.25, lat: 40.05, height: 55000, heading: 0, pitch: -55 }
+    sources: [{ ref: zyjzs }, { ref: montross-chosin }]
+  - at: 1950-11-29
+    title: { zh: 血战下碣隅里, en: Fighting for Hagaru-ri }
+    text:
+      zh: 志愿军连续攻击美军后勤和指挥枢纽下碣隅里，第20军第58师连长杨根思在小高岭阵地抱起炸药包与冲上来的敌人同归于尽。严寒中许多志愿军官兵冻伤冻亡。
+      en: The CPV attacked Hagaru-ri, the American supply and command hub, night after night. On a hill near Hagaru-ri, company commander Yang Gensi of the 58th Division died detonating explosives among the attackers. Many CPV soldiers were frostbitten or froze to death.
+    camera: { lon: 127.25, lat: 40.25, height: 30000, heading: 0, pitch: -55 }
+    sources: [{ ref: zyjzs }]
+  - at: 1950-12-01T08:00
+    title: { zh: 东岸美军被歼，陆战队突围, en: Task Force Faith destroyed; Marines break out }
+    text:
+      zh: 长津湖东岸的美第31团战斗队向南突围，在途中被第27军歼灭，团长费斯阵亡。西侧的陆战第1师两个团则从柳潭里沿公路向下碣隅里突围。
+      en: East of the reservoir the 31st RCT tried to break south and was destroyed by the 27th Army; its commander Don Faith was killed. To the west, two Marine regiments fought down the road from Yudam-ni toward Hagaru-ri.
+    camera: { lon: 127.22, lat: 40.2, height: 45000, heading: 0, pitch: -55 }
+    sources: [{ ref: zyjzs }, { ref: montross-chosin }]
+  - at: 1950-12-06T06:00
+    title: { zh: 向古土里、黄草岭撤退, en: South to Koto-ri and Funchilin Pass }
+    text:
+      zh: 美军集结于下碣隅里后继续南撤。志愿军炸毁黄草岭水门桥，美军空投钢制桥节重新架桥，于12月11日撤至咸兴。
+      en: Regrouped at Hagaru-ri, the Americans pushed on south. When the CPV blew the bridge at Funchilin Pass, the US air-dropped steel bridge sections to span the gap and reached Hamhung on 11 December.
+    camera: { lon: 127.36, lat: 39.75, height: 60000, heading: 0, pitch: -55 }
+    sources: [{ ref: montross-chosin }]
+  - at: 1950-12-12
+    title: { zh: 兴南撤退, en: Hungnam evacuation }
+    text:
+      zh: 美第10军及大批难民经兴南港从海上撤离，12月24日撤退完毕，志愿军进入兴南。长津湖战役结束，朝鲜东北部被收复。
+      en: US X Corps and a great many refugees left by sea from Hungnam. The evacuation ended on 24 December as the CPV entered the port, closing the campaign in north-eastern Korea.
+    camera: { lon: 127.6, lat: 39.4, height: 60000, heading: 0, pitch: -55 }
+    sources: [{ ref: zyjzs }, { ref: montross-chosin }]
+sources:
+  - { ref: zyjzs }
+  - { ref: montross-chosin }

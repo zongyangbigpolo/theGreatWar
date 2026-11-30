@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=../../schema/battle.schema.json
+id: 1952-shangganling
+war: korean-war
+name: { zh: 上甘岭战役, en: Battle of Triangle Hill (Sanggam-ryong) }
+location: { zh: 朝鲜金化以北五圣山南麓（597.9高地、537.7高地北山）, en: "South slopes of Osong-san north of Kimhwa (Hills 597.9 and 537.7 North)" }
+summary:
+  zh: 停战谈判期间规模最大的阵地攻防战。“联合国军”发动“摊牌行动”，以大量炮火和航空兵猛攻上甘岭地区两个连的阵地。志愿军第15军依托坑道坚守，表面阵地反复易手，经43天激战，阵地最终仍在志愿军手中。
+  en: The largest position battle of the truce-talk period. In Operation Showdown the UN Command hit two company positions above Sanggam-ryong with massive artillery and air power. The CPV 15th Army held on from its tunnels while the surface positions changed hands again and again; after 43 days the hills remained in Chinese hands.
+period: { start: 1952-10-14, end: 1952-11-25 }
+precision: hour
+camera: { lon: 127.455, lat: 38.245, height: 9000, heading: 0, pitch: -45 }
+note:
+  zh: 示意图：两个高地的位置与表面阵地控制范围为概略绘制；双方伤亡统计差异很大。
+  en: "Schematic: hill positions and surface control are approximated; casualty figures differ widely."
+sides:
+  - id: cpv
+    name: { zh: 中国人民志愿军第15军, en: CPV 15th Army }
+    short: { zh: 志愿军, en: CPV }
+    color: "#c0392b"
+  - id: un
+    name: { zh: 美第7步兵师、韩国军第2师, en: US 7th Infantry Division and ROK 2nd Division }
+    short: { zh: “联合国军”, en: UN Command }
+    color: "#2f6db5"
+commanders:
+  - { side: cpv, name: { zh: 秦基伟, en: Qin Jiwei }, role: { zh: 第15军军长, en: "Commander, 15th Army" } }
+  - { side: cpv, name: { zh: 崔建功, en: Cui Jiangong }, role: { zh: 第45师师长, en: "Commander, 45th Division" } }
+  - { side: un, name: { zh: 范弗里特, en: James Van Fleet }, role: { zh: 美第8集团军司令, en: "Commander, US Eighth Army" } }
+forces:
+  - side: cpv
+    name: { zh: 第15军, en: 15th Army }
+    note: { zh: 以第45师为主，后期第12军一部增援, en: "Mainly the 45th Division, later reinforced by part of the 12th Army" }
+  - side: un
+    name: { zh: 美第7步兵师、韩国军第2师, en: US 7th Infantry Division and ROK 2nd Division }
+    note: { zh: 配属大量炮兵与航空兵, en: With heavy artillery and air support }
+result:
+  zh: 志愿军守住阵地，“摊牌行动”未达目的。此战后“联合国军”再未发动类似规模的攻势。
+  en: The CPV held its positions and Operation Showdown failed. The UN Command did not attempt an offensive on this scale again.
+casualties:
+  - side: un
+    text: { zh: 中方统计毙伤俘敌2.5万余人；美方战史记载数字明显较低, en: "Chinese figures: over 25,000 UN casualties; US histories give much lower figures" }
+  - side: cpv
+    text: { zh: 中方统计志愿军伤亡1.15万余人, en: "Chinese figures: over 11,500 CPV casualties" }
+places:
+  - { id: osong-san, name: { zh: 五圣山, en: Osong-san }, coord: [127.48, 38.345], kind: mountain, rank: 1 }
+  - { id: hill-597, name: { zh: 597.9高地, en: Hill 597.9 }, coord: [127.465, 38.318], kind: fort, rank: 1 }
+  - { id: hill-537, name: { zh: 537.7高地北山, en: Hill 537.7 North }, coord: [127.44, 38.313], kind: fort, rank: 1 }
+  - { id: sanggam-ryong, name: { zh: 上甘岭, en: Sanggam-ryong }, coord: [127.452, 38.326], kind: town, rank: 2 }
+  - { id: kimhwa, name: { zh: 金化, en: Kimhwa }, coord: [127.43, 38.275], kind: town, rank: 2 }
+movements:
+  - id: un-assault-597
+    side: un
+    kind: attack
+    widthKm: 0.16
+    label: { zh: 美第7师攻597.9高地, en: US 7th Division attacks Hill 597.9 }
+    path:
+      - [127.468, 38.295, 1952-10-14T05:00]
+      - [127.465, 38.314, 1952-10-14T12:00]
+  - id: un-assault-537
+    side: un
+    kind: attack
+    widthKm: 0.16
+    label: { zh: 韩国军第2师攻537.7高地北山, en: ROK 2nd Division attacks Hill 537.7 North }
+    path:
+      - [127.438, 38.293, 1952-10-14T05:00]
+      - [127.44, 38.309, 1952-10-14T12:00]
+  - id: cpv-counter-1019
+    side: cpv
+    kind: attack
+    widthKm: 0.14
+    label: { zh: 夜间反击（黄继光）, en: Night counter-attack (Huang Jiguang) }
+    path:
+      - [127.468, 38.33, 1952-10-19T20:00]
+      - [127.465, 38.32, 1952-10-20T04:00]
+  - id: cpv-reinforce
+    side: cpv
+    kind: reinforce
+    widthKm: 0.18
+    label: { zh: 向坑道补充兵力, en: Reinforcing the tunnels }
+    path:
+      - [127.49, 38.36, 1952-10-22]
+      - [127.47, 38.33, 1952-10-29]
+  - id: cpv-counter-1030
+    side: cpv
+    kind: attack
+    widthKm: 0.16
+    label: { zh: 决定性反击597.9高地, en: Decisive counter-attack on Hill 597.9 }
+    path:
+      - [127.468, 38.332, 1952-10-30T22:00]
+      - [127.465, 38.318, 1952-10-31T06:00]
+  - id: cpv-counter-1111
+    side: cpv
+    kind: attack
+    widthKm: 0.16
+    label: { zh: 收复537.7高地北山, en: Retaking Hill 537.7 North }
+    path:
+      - [127.443, 38.327, 1952-11-11T04:00]
+      - [127.44, 38.315, 1952-11-11T12:00]
+zones:
+  - id: un-on-597
+    side: un
+    label: { zh: “联合国军”占领的597.9高地表面阵地, en: UN-held surface of Hill 597.9 }
+    until: 1952-10-31T06:00
+    keyframes:
+      - at: 1952-10-14T12:00
+        polygon: [[127.462, 38.317], [127.467, 38.317], [127.467, 38.314], [127.462, 38.314]]
+      - at: 1952-10-18
+        polygon: [[127.459, 38.321], [127.471, 38.321], [127.471, 38.313], [127.459, 38.313]]
+      - at: 1952-10-19T22:00
+        polygon: [[127.459, 38.321], [127.471, 38.321], [127.471, 38.313], [127.459, 38.313]]
+      - at: 1952-10-20T04:00
+        polygon: [[127.463, 38.315], [127.468, 38.315], [127.468, 38.313], [127.463, 38.313]]
+      - at: 1952-10-21
+        polygon: [[127.459, 38.321], [127.471, 38.321], [127.471, 38.313], [127.459, 38.313]]
+      - at: 1952-10-30T22:00
+        polygon: [[127.459, 38.321], [127.471, 38.321], [127.471, 38.313], [127.459, 38.313]]
+  - id: un-on-537
+    side: un
+    label: { zh: “联合国军”占领的537.7高地北山表面阵地, en: UN-held surface of Hill 537.7 North }
+    until: 1952-11-11T12:00
+    keyframes:
+      - at: 1952-10-14T12:00
+        polygon: [[127.437, 38.312], [127.442, 38.312], [127.442, 38.309], [127.437, 38.309]]
+      - at: 1952-10-18
+        polygon: [[127.434, 38.317], [127.446, 38.317], [127.446, 38.309], [127.434, 38.309]]
+      - at: 1952-11-11T04:00
+        polygon: [[127.434, 38.317], [127.446, 38.317], [127.446, 38.309], [127.434, 38.309]]
+phases:
+  - at: 1952-10-14T03:00
+    title: { zh: “摊牌行动”, en: Operation Showdown }
+    text:
+      zh: 10月14日凌晨，“联合国军”以猛烈炮火和航空兵轰炸开路，向597.9高地和537.7高地北山发起进攻，据中方记载首日发射炮弹30余万发，山头被削低。
+      en: Before dawn on 14 October the UN Command opened Operation Showdown against Hills 597.9 and 537.7 North with a massive artillery and air bombardment — by Chinese accounts more than 300,000 shells on the first day — that lowered the very hilltops.
+    camera: { lon: 127.455, lat: 38.27, height: 6000, heading: 0, pitch: -40 }
+    sources: [{ ref: zyjzs }, { ref: hermes-truce-tent }]
+  - at: 1952-10-19T20:00
+    title: { zh: 反复争夺，黄继光堵枪眼, en: Back and forth; Huang Jiguang }
+    text:
+      zh: 表面阵地数度易手。10月19日夜志愿军组织反击，通信员黄继光在攻击597.9高地时用身体堵住敌人火力点的射孔，壮烈牺牲。
+      en: The surface positions changed hands several times. In a night counter-attack on 19–20 October, Huang Jiguang threw himself against the firing slit of a machine-gun bunker on Hill 597.9 so his comrades could advance, and was killed.
+    camera: { lon: 127.457, lat: 38.255, height: 7000, heading: 0, pitch: -45 }
+    sources: [{ ref: zyjzs }, { ref: qinjiwei-memoir }]
+  - at: 1952-10-21
+    title: { zh: 坑道斗争, en: The tunnel war }
+    text:
+      zh: 表面阵地失守后，志愿军转入坑道坚守，在缺水少粮、空气污浊的条件下不断出击袭扰，同时组织兵力和物资向坑道运送，为大规模反击做准备。
+      en: With the surface lost, the defenders held out in tunnels short of water, food and air, raiding the surface at night while men and supplies were carried in for a major counter-attack.
+    camera: { lon: 127.46, lat: 38.27, height: 6000, heading: 0, pitch: -42 }
+    sources: [{ ref: zyjzs }, { ref: qinjiwei-memoir }]
+  - at: 1952-10-30T22:00
+    title: { zh: 决定性反击, en: The decisive counter-attack }
+    text:
+      zh: 10月30日夜，志愿军以猛烈炮火支援，坑道部队与外援部队内外结合，一举夺回597.9高地全部表面阵地，并在此后多日击退反扑。
+      en: On the night of 30 October, supported by heavy artillery, troops from the tunnels and fresh units outside attacked together and retook the whole surface of Hill 597.9, then held it against repeated counter-attacks.
+    camera: { lon: 127.457, lat: 38.255, height: 7000, heading: 0, pitch: -45 }
+    sources: [{ ref: zyjzs }]
+  - at: 1952-11-11T04:00
+    title: { zh: 收复537.7高地北山, en: Hill 537.7 North retaken }
+    text:
+      zh: 11月11日志愿军收复537.7高地北山表面阵地，此后打退韩国军的多次进攻。11月25日战役结束，两个高地均在志愿军手中。
+      en: On 11 November the CPV retook the surface of Hill 537.7 North and beat off repeated ROK attacks. When the battle ended on 25 November both hills were in Chinese hands.
+    camera: { lon: 127.448, lat: 38.252, height: 7000, heading: 0, pitch: -45 }
+    sources: [{ ref: zyjzs }, { ref: hermes-truce-tent }]
+sources:
+  - { ref: zyjzs }
+  - { ref: qinjiwei-memoir }
+  - { ref: hermes-truce-tent }

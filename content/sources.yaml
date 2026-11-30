@@ -35,3 +35,33 @@
   author: { zh: 毛泽东, en: Mao Zedong }
   publisher: { zh: 人民出版社, en: People's Publishing House }
   year: 1991
+- id: zyjzs
+  title: { zh: 中国人民志愿军抗美援朝战史, en: "History of the Chinese People's Volunteers in the War to Resist US Aggression and Aid Korea" }
+  author: { zh: 军事科学院军事历史研究部, en: "Academy of Military Science, Military History Department" }
+  publisher: { zh: 军事科学出版社, en: Military Science Publishing House }
+  year: 1990
+- id: appleman-naktong-yalu
+  title: { zh: 从洛东江到鸭绿江（美国陆军朝鲜战争史）, en: "South to the Naktong, North to the Yalu (June–November 1950)" }
+  author: { zh: 罗伊·E·阿普尔曼, en: Roy E. Appleman }
+  publisher: { zh: 美国陆军军史中心, en: U.S. Army Center of Military History }
+  year: 1961
+- id: mossman-ebb-flow
+  title: { zh: 潮起潮落：1950年11月—1951年7月（美国陆军朝鲜战争史）, en: "Ebb and Flow: November 1950–July 1951" }
+  author: { zh: 比利·C·莫斯曼, en: Billy C. Mossman }
+  publisher: { zh: 美国陆军军史中心, en: U.S. Army Center of Military History }
+  year: 1990
+- id: hermes-truce-tent
+  title: { zh: 停战谈判与前线战事（美国陆军朝鲜战争史）, en: "Truce Tent and Fighting Front" }
+  author: { zh: 沃尔特·G·赫姆斯, en: Walter G. Hermes }
+  publisher: { zh: 美国陆军军史中心, en: U.S. Army Center of Military History }
+  year: 1966
+- id: montross-chosin
+  title: { zh: 美国海军陆战队朝鲜作战史（第三卷）：长津湖战役, en: "U.S. Marine Operations in Korea 1950–1953, Vol. III: The Chosin Reservoir Campaign" }
+  author: { zh: 林恩·蒙特罗斯、尼古拉斯·坎佐纳, en: Lynn Montross & Nicholas A. Canzona }
+  publisher: { zh: 美国海军陆战队司令部历史处, en: "Historical Branch, G-3, HQ U.S. Marine Corps" }
+  year: 1957
+- id: qinjiwei-memoir
+  title: { zh: 秦基伟回忆录, en: Memoirs of Qin Jiwei }
+  author: { zh: 秦基伟, en: Qin Jiwei }
+  publisher: { zh: 解放军出版社, en: PLA Press }
+  year: 1996
