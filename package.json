@@ -1,0 +1,29 @@
+{
+  "name": "the-great-war",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm compile && pnpm --filter @tgw/web dev",
+    "build": "pnpm compile && pnpm --filter @tgw/web build",
+    "preview": "pnpm --filter @tgw/web preview",
+    "compile": "tsx packages/cli/src/main.ts compile",
+    "validate": "tsx packages/cli/src/main.ts validate",
+    "new:battle": "tsx packages/cli/src/main.ts new",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test && pnpm validate",
+    "schema": "tsx packages/cli/src/main.ts schema",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "@playwright/test": "^1.65.1"
+  }
+}

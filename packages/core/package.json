@@ -1,0 +1,11 @@
+{
+  "name": "@tgw/core",
+  "version": "0.1.0",
+  "description": "Engine-agnostic battle data model, time, geometry and playback for theGreatWar",
+  "license": "MIT",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

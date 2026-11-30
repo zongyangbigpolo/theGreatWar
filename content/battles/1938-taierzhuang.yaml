@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=../../schema/battle.schema.json
+id: 1938-taierzhuang
+war: second-sino-japanese-war
+name: { zh: 台儿庄战役, en: Battle of Tai'erzhuang }
+location: { zh: 山东峄县台儿庄（今山东枣庄）, en: "Tai'erzhuang, Yi County, Shandong (now Zaozhuang)" }
+summary:
+  zh: 徐州会战中的关键一战。日军第十师团濑谷支队沿津浦路南下，企图攻占台儿庄、打开通往徐州的门户；第五战区以第2集团军死守台儿庄城寨，调第20军团从侧后夹击，终使日军溃退。这是全面抗战以来中国军队在正面战场取得的第一次重大胜利。
+  en: A key battle of the Xuzhou Campaign. The Seya Detachment of the IJA 10th Division drove south along the Tianjin–Pukou railway to seize Tai'erzhuang, the gateway to Xuzhou. The 5th War Zone held the walled town with the 2nd Army Group while the 20th Army Corps struck the Japanese flank and rear, forcing a retreat — China's first major victory on the frontal battlefield since full-scale war began.
+period: { start: 1938-03-23, end: 1938-04-07T23:00 }
+camera: { lon: 117.85, lat: 33.82, height: 140000, heading: 0, pitch: -55 }
+note:
+  zh: 示意图：部队路线与城寨控制范围依据文献概略绘制，不代表精确位置；伤亡数字各方统计差异较大。
+  en: "Schematic: routes and control of the walled town are approximated from the sources, not exact positions; casualty figures differ widely between accounts."
+sides:
+  - id: nra
+    name: { zh: 国民革命军第五战区, en: NRA 5th War Zone }
+    short: { zh: 中国军队, en: Chinese forces }
+    color: "#2f6db5"
+  - id: ija
+    name: { zh: 日本华北方面军第二军, en: "IJA North China Area Army, 2nd Army" }
+    short: { zh: 日军, en: Japanese forces }
+    color: "#c0392b"
+commanders:
+  - { side: nra, name: { zh: 李宗仁, en: Li Zongren }, role: { zh: 第五战区司令长官, en: "Commander, 5th War Zone" } }
+  - { side: nra, name: { zh: 白崇禧, en: Bai Chongxi }, role: { zh: 副参谋总长，赴徐州协助指挥, en: "Deputy Chief of Staff, assisting at Xuzhou" } }
+  - { side: nra, name: { zh: 孙连仲, en: Sun Lianzhong }, role: { zh: 第2集团军总司令, en: "Commander, 2nd Army Group" } }
+  - { side: nra, name: { zh: 汤恩伯, en: Tang Enbo }, role: { zh: 第20军团军团长, en: "Commander, 20th Army Corps" } }
+  - { side: nra, name: { zh: 池峰城, en: Chi Fengcheng }, role: { zh: 第31师师长，守台儿庄城寨, en: "Commander, 31st Division, defending the town" } }
+  - { side: ija, name: { zh: 矶谷廉介, en: Isogai Rensuke }, role: { zh: 第10师团师团长, en: "Commander, 10th Division" } }
+  - { side: ija, name: { zh: 濑谷启, en: Seya Hajime }, role: { zh: 第33旅团旅团长（濑谷支队）, en: "Commander, 33rd Brigade (Seya Detachment)" } }
+  - { side: ija, name: { zh: 板垣征四郎, en: Itagaki Seishirō }, role: { zh: 第5师团师团长, en: "Commander, 5th Division" } }
+  - { side: ija, name: { zh: 坂本顺, en: Sakamoto Jun }, role: { zh: 第21旅团旅团长（坂本支队）, en: "Commander, 21st Brigade (Sakamoto Detachment)" } }
+forces:
+  - side: nra
+    name: { zh: 第2集团军, en: 2nd Army Group }
+    note: { zh: 辖第27、30、31师等部，第31师担任城寨守备, en: "27th, 30th and 31st Divisions among others; the 31st held the town" }
+  - side: nra
+    name: { zh: 第20军团, en: 20th Army Corps }
+    note: { zh: 辖第52军（关麟征）、第85军（王仲廉），担任侧翼机动与夹击, en: "52nd Corps (Guan Linzheng) and 85th Corps (Wang Zhonglian); flank manoeuvre and pincer" }
+  - side: nra
+    name: { zh: 第3军团、第59军, en: 3rd Army Corps & 59th Corps }
+    note: { zh: 庞炳勋、张自忠部，先期在临沂阻击坂本支队, en: "Pang Bingxun and Zhang Zizhong; earlier checked the Sakamoto Detachment at Linyi" }
+  - side: ija
+    name: { zh: 濑谷支队, en: Seya Detachment }
+    note: { zh: 以第10师团第33旅团为基干，配属炮兵、战车, en: "Built around the 10th Division's 33rd Brigade, with artillery and tanks" }
+  - side: ija
+    name: { zh: 坂本支队, en: Sakamoto Detachment }
+    note: { zh: 以第5师团第21旅团为基干，自临沂方向西援, en: "Built around the 5th Division's 21st Brigade; marched west from the Linyi front" }
+result:
+  zh: 中国军队胜利。日军攻城受挫后在两翼夹击下撤向峄县、枣庄，台儿庄得以保全，极大鼓舞了全国抗战士气。
+  en: Chinese victory. Repulsed at the town and threatened on both flanks, the Japanese fell back toward Yi County and Zaozhuang. The victory greatly lifted national morale.
+casualties:
+  - side: nra
+    text: { zh: 守城部队伤亡惨重，第31师伤亡过半, en: "Heavy losses among the defenders; the 31st Division lost over half its strength" }
+  - side: ija
+    text: { zh: 中方战报称毙伤日军万余人，日方战史记载数字明显较低, en: "Chinese reports claimed over 10,000 Japanese killed or wounded; Japanese histories give far lower figures" }
+places:
+  - { id: taierzhuang, name: { zh: 台儿庄, en: "Tai'erzhuang" }, coord: [117.733, 34.562], kind: fort, rank: 1, note: { zh: 运河北岸城寨, en: Walled town on the north bank of the Grand Canal } }
+  - { id: xuzhou, name: { zh: 徐州, en: Xuzhou }, coord: [117.18, 34.26], kind: hq, rank: 1, note: { zh: 第五战区司令长官部, en: 5th War Zone headquarters } }
+  - { id: yixian, name: { zh: 峄县, en: Yi County }, coord: [117.59, 34.77], kind: town, rank: 2 }
+  - { id: zaozhuang, name: { zh: 枣庄, en: Zaozhuang }, coord: [117.555, 34.86], kind: town, rank: 2 }
+  - { id: linyi, name: { zh: 临沂, en: Linyi }, coord: [118.35, 35.05], kind: city, rank: 2 }
+  - { id: tengxian, name: { zh: 滕县, en: Teng County }, coord: [117.16, 35.08], kind: town, rank: 3 }
+  - { id: hanzhuang, name: { zh: 韩庄, en: Hanzhuang }, coord: [117.37, 34.6], kind: town, rank: 3 }
+  - { id: grand-canal, name: { zh: 运河, en: Grand Canal }, coord: [117.66, 34.535], kind: river, rank: 3 }
+  - { id: baodugu, name: { zh: 抱犊崮山区, en: Baodugu Hills }, coord: [117.78, 34.96], kind: mountain, rank: 3 }
+movements:
+  - id: seya-south
+    side: ija
+    kind: attack
+    label: { zh: 濑谷支队南下, en: Seya Detachment drives south }
+    path:
+      - [117.59, 34.77, 1938-03-23]
+      - [117.66, 34.67, 1938-03-23T18:00]
+      - [117.72, 34.595, 1938-03-24T12:00]
+  - id: assault-town
+    side: ija
+    kind: attack
+    widthKm: 0.35
+    label: { zh: 突入城寨, en: Storming the town }
+    path:
+      - [117.728, 34.585, 1938-03-24T12:00]
+      - [117.738, 34.567, 1938-03-27]
+  - id: tang-flank
+    side: nra
+    kind: encircle
+    label: { zh: 第20军团南下侧击, en: 20th Army Corps strikes south }
+    path:
+      - [117.78, 34.96, 1938-03-27]
+      - [117.86, 34.82, 1938-03-31]
+      - [117.82, 34.68, 1938-04-04]
+      - [117.76, 34.61, 1938-04-06T20:00]
+  - id: sakamoto-west
+    side: ija
+    kind: reinforce
+    label: { zh: 坂本支队西援, en: Sakamoto Detachment marches west }
+    path:
+      - [118.3, 35.0, 1938-03-29]
+      - [118.06, 34.82, 1938-04-01]
+      - [117.85, 34.64, 1938-04-03]
+  - id: counterattack
+    side: nra
+    kind: attack
+    widthKm: 0.6
+    label: { zh: 全线反攻, en: General counter-attack }
+    path:
+      - [117.735, 34.556, 1938-04-06T20:00]
+      - [117.725, 34.6, 1938-04-07T06:00]
+  - id: japanese-retreat
+    side: ija
+    kind: retreat
+    label: { zh: 日军向峄县溃退, en: Japanese fall back on Yi County }
+    path:
+      - [117.72, 34.605, 1938-04-07T06:00]
+      - [117.66, 34.69, 1938-04-07T14:00]
+      - [117.6, 34.76, 1938-04-07T22:00]
+zones:
+  - id: japanese-in-town
+    side: ija
+    label: { zh: 日军占领的城寨部分, en: Japanese-held part of the town }
+    until: 1938-04-07T12:00
+    keyframes:
+      - at: 1938-03-27
+        polygon: [[117.736, 34.568], [117.745, 34.568], [117.745, 34.564], [117.736, 34.566]]
+      - at: 1938-04-03
+        polygon: [[117.722, 34.568], [117.745, 34.568], [117.745, 34.559], [117.722, 34.56]]
+      - at: 1938-04-06T20:00
+        polygon: [[117.722, 34.568], [117.745, 34.568], [117.745, 34.559], [117.722, 34.56]]
+      - at: 1938-04-07T10:00
+        polygon: [[117.728, 34.568], [117.74, 34.568], [117.74, 34.567], [117.728, 34.567]]
+phases:
+  - at: 1938-03-23
+    title: { zh: 濑谷支队南下, en: The Seya Detachment advances }
+    text:
+      zh: 滕县失守后，日军第10师团濑谷支队沿津浦路南下，经枣庄、峄县直扑台儿庄，企图打开通往徐州的门户。第2集团军前哨部队在台儿庄以北接敌。
+      en: After the fall of Teng County, the Seya Detachment of the IJA 10th Division pushed south along the Tianjin–Pukou railway through Zaozhuang and Yi County toward Tai'erzhuang, the gateway to Xuzhou. Outposts of the 2nd Army Group made contact north of the town.
+    sources: [{ ref: kzzmzc, loc: { zh: 徐州会战·台儿庄战役, en: "Xuzhou Campaign: Tai'erzhuang" } }]
+  - at: 1938-03-24
+    title: { zh: 猛攻台儿庄, en: Assault on Tai'erzhuang }
+    text:
+      zh: 日军以重炮、飞机和战车掩护，连续猛攻台儿庄城寨。第31师师长池峰城率部依托寨墙和民房坚守。
+      en: Covered by heavy artillery, aircraft and tanks, the Japanese assaulted the walled town day after day. Chi Fengcheng's 31st Division held on behind the walls and houses.
+    camera: { lon: 117.733, lat: 34.505, height: 7000, heading: 0, pitch: -45 }
+  - at: 1938-03-27
+    title: { zh: 突入城寨，巷战开始, en: Breach and street fighting }
+    text:
+      zh: 日军从城寨东北角突入，双方逐街逐屋反复争夺，战况空前惨烈。
+      en: The Japanese broke in at the north-east corner. Both sides fought street by street and house by house in brutal close combat.
+    camera: { lon: 117.735, lat: 34.53, height: 4500, heading: 0, pitch: -50 }
+    sources: [{ ref: kzzmzc, loc: { zh: 徐州会战·台儿庄战役, en: "Xuzhou Campaign: Tai'erzhuang" } }]
+  - at: 1938-03-29
+    title: { zh: 两翼调动, en: Manoeuvres on both flanks }
+    text:
+      zh: 第20军团汤恩伯部由抱犊崮山区南下，威胁日军侧后；与此同时，原在临沂方向的日军坂本支队奉命西援台儿庄。
+      en: Tang Enbo's 20th Army Corps moved south out of the Baodugu hills to threaten the Japanese flank and rear, while the Sakamoto Detachment on the Linyi front was ordered west to relieve the attack.
+    camera: { lon: 117.85, lat: 34.2, height: 95000, heading: 0, pitch: -55 }
+    sources: [{ ref: lzrhyl }]
+  - at: 1938-04-03
+    title: { zh: 守军背水死战, en: Backs to the canal }
+    text:
+      zh: 日军占据城寨约三分之二，守军退守南关一隅，背靠运河。李宗仁严令死守待援，池峰城组织敢死队夜袭夺回部分阵地。
+      en: The Japanese held about two-thirds of the town and the defenders were pinned in the south with the canal at their backs. Li Zongren ordered them to hold at all costs; Chi Fengcheng's volunteers retook ground in night raids.
+    camera: { lon: 117.733, lat: 34.52, height: 5000, heading: 0, pitch: -50 }
+    sources: [{ ref: kzzmzc, loc: { zh: 徐州会战·台儿庄战役, en: "Xuzhou Campaign: Tai'erzhuang" } }, { ref: lzrhyl }]
+  - at: 1938-04-06T20:00
+    title: { zh: 全线反攻, en: General counter-attack }
+    text:
+      zh: 第20军团逼近台儿庄东北，形成夹击之势。4月6日夜，中国军队全线出击，城内守军同时反攻。
+      en: With the 20th Army Corps closing in from the north-east, the Chinese launched a general counter-attack on the night of 6 April while the garrison struck out from the town.
+    camera: { lon: 117.76, lat: 34.42, height: 30000, heading: 0, pitch: -50 }
+  - at: 1938-04-07T06:00
+    title: { zh: 台儿庄大捷, en: Victory at Tai'erzhuang }
+    text:
+      zh: 日军不支，丢弃大量装备向峄县、枣庄方向撤退。台儿庄战役以中国军队胜利告终，全国为之振奋。
+      en: The Japanese broke and withdrew toward Yi County and Zaozhuang, abandoning much equipment. The battle ended in a Chinese victory celebrated across the country.
+    camera: { lon: 117.72, lat: 34.3, height: 45000, heading: 0, pitch: -50 }
+    sources: [{ ref: kzzs, loc: { zh: 徐州会战, en: Xuzhou Campaign } }, { ref: senshi-shina2 }]
+sources:
+  - { ref: kzzmzc, loc: { zh: 徐州会战·台儿庄战役, en: "Xuzhou Campaign: Tai'erzhuang" } }
+  - { ref: kzzs, loc: { zh: 徐州会战, en: Xuzhou Campaign } }
+  - { ref: lzrhyl }
+  - { ref: senshi-shina2 }

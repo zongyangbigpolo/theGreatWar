@@ -1,0 +1,23 @@
+{
+  "app.title": "theGreatWar",
+  "app.subtitle": "Famous battles in animated 3D",
+  "list.title": "Battles",
+  "list.other": "Other battles",
+  "info.result": "Outcome",
+  "info.commanders": "Commanders",
+  "info.forces": "Forces",
+  "info.sources": "References",
+  "info.schematic": "Schematic: movements and front lines are approximated from the sources, not exact positions.",
+  "legend.faded": "Faded arrows: completed moves",
+  "tl.play": "Play (Space)",
+  "tl.pause": "Pause (Space)",
+  "tl.prev": "Previous phase (←)",
+  "tl.next": "Next phase (→)",
+  "tl.speed": "Playback speed",
+  "tl.autoCamera": "Follow camera",
+  "tl.reset": "Reset view",
+  "tl.scrub": "Scrub time",
+  "narrative.start": "Press play or pick a phase on the timeline.",
+  "narrative.phase": "Phase {n} of {total}",
+  "narrative.source": "Source: "
+}

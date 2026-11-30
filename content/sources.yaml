@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema/sources.schema.json
+# Bibliography shared by all battles. Cite book + chapter/section/page in each battle's `loc`.
+- id: kzzmzc
+  title: { zh: 中国抗日战争正面战场作战记, en: "Battles on the Frontal Battlefield of China's War of Resistance" }
+  author: { zh: 郭汝瑰、黄玉章主编, en: "Guo Rugui & Huang Yuzhang (eds.)" }
+  publisher: { zh: 江苏人民出版社, en: Jiangsu People's Publishing House }
+  year: 2002
+- id: kzzs
+  title: { zh: 中国抗日战争史（中卷）, en: "History of China's War of Resistance Against Japan, Vol. 2" }
+  author: { zh: 军事科学院军事历史研究部, en: "Academy of Military Science, Military History Department" }
+  publisher: { zh: 解放军出版社, en: PLA Press }
+  year: 1994
+- id: lzrhyl
+  title: { zh: 李宗仁回忆录, en: "The Memoirs of Li Zongren" }
+  author: { zh: 李宗仁口述，唐德刚撰写, en: "Li Zongren, as told to Te-kong Tong" }
+  publisher: { zh: 广西人民出版社, en: Guangxi People's Publishing House }
+  year: 1980
+- id: senshi-shina2
+  title: { zh: 战史丛书·支那事变陆军作战（2）, en: "Senshi Sōsho: China Incident Army Operations, Vol. 2" }
+  author: { zh: 日本防卫厅防卫研修所战史室, en: "Japan Defense Agency, War History Office" }
+  publisher: { zh: 朝云新闻社, en: Asagumo Shimbunsha }
+  year: 1976

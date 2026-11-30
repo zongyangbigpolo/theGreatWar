@@ -1,0 +1,15 @@
+{
+  "name": "@tgw/cli",
+  "version": "0.1.0",
+  "description": "Validate and compile theGreatWar content",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/content.ts"
+  },
+  "dependencies": {
+    "@tgw/core": "workspace:*",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

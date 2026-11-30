@@ -1,0 +1,12 @@
+{
+  "name": "@tgw/renderer-cesium",
+  "version": "0.1.0",
+  "description": "CesiumJS 3D renderer for theGreatWar scenes",
+  "license": "MIT",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@tgw/core": "workspace:*",
+    "cesium": "^1.147.0"
+  }
+}

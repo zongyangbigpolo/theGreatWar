@@ -1,0 +1,23 @@
+{
+  "app.title": "大战图",
+  "app.subtitle": "世界著名战役三维动态地图",
+  "list.title": "战役",
+  "list.other": "其他战役",
+  "info.result": "结果",
+  "info.commanders": "指挥官",
+  "info.forces": "参战兵力",
+  "info.sources": "参考文献",
+  "info.schematic": "示意图：部队行动与战线依据文献概略绘制，不代表精确位置。",
+  "legend.faded": "淡色箭头：已完成的行动",
+  "tl.play": "播放（空格）",
+  "tl.pause": "暂停（空格）",
+  "tl.prev": "上一阶段（←）",
+  "tl.next": "下一阶段（→）",
+  "tl.speed": "播放速度",
+  "tl.autoCamera": "镜头跟随",
+  "tl.reset": "回到全景",
+  "tl.scrub": "拖动时间",
+  "narrative.start": "点击播放，或在时间轴上选择阶段。",
+  "narrative.phase": "第 {n} / {total} 阶段",
+  "narrative.source": "出处："
+}

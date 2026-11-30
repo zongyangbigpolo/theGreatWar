@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schema/war.schema.json
+id: second-sino-japanese-war
+name: { zh: 中国抗日战争, en: Second Sino-Japanese War }
+summary:
+  zh: 1931年九一八事变至1945年日本投降，中国军民抗击日本侵略的全民族战争；1937年七七事变后进入全面抗战。
+  en: China's war against Japanese aggression, from the Mukden Incident of 1931 to Japan's surrender in 1945; full-scale war began after the Marco Polo Bridge Incident of 1937.
+period: { start: 1931-09-18, end: 1945-09-02 }
+battles:
+  - 1938-taierzhuang
