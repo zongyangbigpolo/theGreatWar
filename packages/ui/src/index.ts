@@ -17,8 +17,11 @@ import { Strings, type UiStrings } from './strings';
 
 export { Strings, type UiStrings } from './strings';
 
+export type BasemapChoice = 'satellite' | 'map';
+
 export interface AppUiCallbacks {
   onSelectBattle(id: string): void;
+  onBasemapChange(style: BasemapChoice): void;
   onLangChange(lang: Lang): void;
   onPhaseCamera(index: number): void;
   onResetView(): void;
@@ -27,6 +30,7 @@ export interface AppUiCallbacks {
 export interface AppUiOptions {
   strings: Record<Lang, UiStrings>;
   lang: Lang;
+  basemap: BasemapChoice;
   callbacks: AppUiCallbacks;
 }
 
@@ -46,10 +50,12 @@ export class AppUi {
   private unsubscribe?: () => void;
   private phaseIdx = -2;
   private currentId?: string;
+  private basemap: BasemapChoice;
   autoCamera = true;
 
   constructor(host: HTMLElement, private readonly options: AppUiOptions) {
     this.s = new Strings(options.strings, options.lang);
+    this.basemap = options.basemap;
     this.root = el('div', 'tgw-app');
     this.mapContainer = el('div', 'tgw-map');
     const side = el('aside', 'tgw-sidebar');
@@ -102,7 +108,19 @@ export class AppUi {
       b.addEventListener('click', () => this.options.callbacks.onLangChange(lang));
       switcher.append(b);
     }
-    brand.append(switcher);
+    const style = el('div', 'tgw-style');
+    for (const choice of ['satellite', 'map'] as const) {
+      const b = el('button', choice === this.basemap ? 'active' : '', esc(this.s.t(`style.${choice}`)));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        if (choice === this.basemap) return;
+        this.basemap = choice;
+        style.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+        this.options.callbacks.onBasemapChange(choice);
+      });
+      style.append(b);
+    }
+    brand.append(switcher, style);
     return brand;
   }
 

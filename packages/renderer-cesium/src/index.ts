@@ -17,7 +17,6 @@ import {
   LabelStyle,
   Math as CesiumMath,
   NearFarScalar,
-  OpenStreetMapImageryProvider,
   PolygonHierarchy,
   Terrain,
   TileMapServiceImageryProvider,
@@ -25,6 +24,7 @@ import {
   Viewer,
   buildModuleUrl,
 } from 'cesium';
+import { createHillshade, createRelief, createSatellite, createTerrain, TerrariumSource, type BasemapStyle } from './basemap';
 import {
   movementArrowAt,
   movementPathAt,
@@ -40,11 +40,19 @@ import {
 } from '@tgw/core';
 
 export interface CesiumRendererOptions {
-  /** Cesium ion token. When set, ion world terrain is used; otherwise the globe is a smooth ellipsoid. */
+  /** Cesium ion token. When set, ion world terrain replaces the open terrain tiles. */
   ionToken?: string;
-  /** Base imagery. `naturalEarth` is bundled with Cesium and public domain; `osm` uses OpenStreetMap tiles. */
-  imagery?: 'naturalEarth' | 'osm';
+  /** `satellite`: Sentinel-2 cloudless with hillshade (default); `map`: shaded-relief campaign-map style. */
+  basemap?: BasemapStyle;
+  /** 3D terrain and hillshade from open elevation tiles (default true). */
+  terrain?: boolean;
+  /** Terrain vertical exaggeration (default 2). */
+  exaggeration?: number;
+  /** URL of the rivers/lakes overlay produced by `pnpm hydro`. */
+  hydroUrl?: string;
 }
+
+export type { BasemapStyle } from './basemap';
 
 const PLACE_STYLE: Record<number, { font: string; pixelSize: number; far: number }> = {
   1: { font: '600 16px "Noto Sans SC", "PingFang SC", sans-serif', pixelSize: 9, far: 3.0e6 },
@@ -62,21 +70,20 @@ export class CesiumRenderer implements BattleRenderer {
   private entities: Entity[] = [];
   private labelTexts: { entity: Entity; text: I18nText }[] = [];
   private renderUntil = 0;
+  private layers?: { satellite: ImageryLayer; hillshade: ImageryLayer; relief: ImageryLayer };
+  private style: BasemapStyle = 'satellite';
 
   constructor(private readonly options: CesiumRendererOptions = {}) {}
 
   async mount(container: HTMLElement): Promise<void> {
-    const { ionToken, imagery = 'naturalEarth' } = this.options;
+    const { ionToken, basemap = 'satellite', terrain = true, exaggeration = 2 } = this.options;
     if (ionToken) Ion.defaultAccessToken = ionToken;
-    const baseLayer =
-      imagery === 'osm'
-        ? new ImageryLayer(new OpenStreetMapImageryProvider({ url: 'https://tile.openstreetmap.org/' }))
-        : ImageryLayer.fromProviderAsync(TileMapServiceImageryProvider.fromUrl(buildModuleUrl('Assets/Textures/NaturalEarthII')));
-
+    const elevation = new TerrariumSource();
+    const satellite = createSatellite();
     this.viewer = new Viewer(container, {
-      baseLayer,
-      terrain: ionToken ? Terrain.fromWorldTerrain() : undefined,
-      terrainProvider: ionToken ? undefined : new EllipsoidTerrainProvider(),
+      baseLayer: satellite,
+      terrain: ionToken && terrain ? Terrain.fromWorldTerrain({ requestVertexNormals: true }) : undefined,
+      terrainProvider: !terrain ? new EllipsoidTerrainProvider() : ionToken ? undefined : createTerrain(elevation),
       animation: false,
       timeline: false,
       baseLayerPicker: false,
@@ -90,11 +97,21 @@ export class CesiumRenderer implements BattleRenderer {
       requestRenderMode: true,
       maximumRenderTimeChange: Infinity,
     });
+    const relief = createRelief(elevation, exaggeration);
+    const hillshade = createHillshade(elevation, exaggeration);
+    this.viewer.imageryLayers.add(relief);
+    this.viewer.imageryLayers.add(hillshade);
+    this.layers = { satellite, hillshade, relief };
+    this.setBasemap(basemap);
+    if (terrain) this.viewer.scene.verticalExaggeration = exaggeration;
     const { scene } = this.viewer;
     scene.globe.enableLighting = false;
     scene.globe.depthTestAgainstTerrain = false;
     scene.fog.enabled = true;
     if (scene.skyAtmosphere) scene.skyAtmosphere.show = true;
+    scene.globe.showGroundAtmosphere = true;
+    scene.globe.maximumScreenSpaceError = 1.5;
+    if (this.options.hydroUrl) void this.loadHydro(this.options.hydroUrl);
     scene.screenSpaceCameraController.minimumZoomDistance = 2_000;
     // Render-on-demand saves power, but ground polygons are built asynchronously; keep
     // rendering briefly after each change so they appear without further interaction.
@@ -126,15 +143,15 @@ export class CesiumRenderer implements BattleRenderer {
             const ring = zoneRingAt(zone, this.t);
             return ring ? new PolygonHierarchy(toCartesians(ring)) : undefined;
           }, false),
-          material: new ColorMaterialProperty(color.withAlpha(0.42)),
+          material: new ColorMaterialProperty(color.withAlpha(0.26)),
         },
         polyline: {
           positions: new CallbackProperty(() => {
             const ring = zoneRingAt(zone, this.t);
             return ring ? toCartesians([...ring, ring[0]!]) : [];
           }, false),
-          width: 2,
-          material: color.withAlpha(0.9),
+          width: 3.5,
+          material: color.withAlpha(0.95),
           clampToGround: true,
         },
       });
@@ -217,6 +234,19 @@ export class CesiumRenderer implements BattleRenderer {
     this.refresh(3000);
   }
 
+  get basemap(): BasemapStyle {
+    return this.style;
+  }
+
+  setBasemap(style: BasemapStyle): void {
+    this.style = style;
+    if (!this.layers) return;
+    this.layers.satellite.show = style === 'satellite';
+    this.layers.hillshade.show = style === 'satellite';
+    this.layers.relief.show = style === 'map';
+    this.refresh();
+  }
+
   setTime(t: number): void {
     this.t = t;
     this.refresh();
@@ -239,6 +269,40 @@ export class CesiumRenderer implements BattleRenderer {
       duration: durationSec,
       complete: () => this.refresh(),
     });
+  }
+
+  private async loadHydro(url: string) {
+    const viewer = this.requireViewer();
+    let hydro: { rivers: { rank: number; lines: LonLat[][] }[]; lakes: { rank: number; rings: LonLat[][] }[] };
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      hydro = await res.json();
+    } catch {
+      return;
+    }
+    const water = Color.fromCssColorString('#4a8cc4');
+    for (const lake of hydro.lakes) {
+      for (const ring of lake.rings) {
+        viewer.entities.add({ polygon: { hierarchy: new PolygonHierarchy(toCartesians(ring)), material: water.withAlpha(0.5) } });
+      }
+    }
+    for (const river of hydro.rivers) {
+      const width = river.rank <= 3 ? 3.2 : river.rank <= 6 ? 2.2 : 1.4;
+      const far = river.rank <= 3 ? 6e6 : river.rank <= 6 ? 2.5e6 : 9e5;
+      for (const line of river.lines) {
+        viewer.entities.add({
+          polyline: {
+            positions: toCartesians(line),
+            width,
+            material: water.withAlpha(river.rank <= 6 ? 0.9 : 0.75),
+            clampToGround: true,
+            distanceDisplayCondition: new DistanceDisplayCondition(0, far),
+          },
+        });
+      }
+    }
+    this.refresh(3000);
   }
 
   /** Bounding sphere of everything in the current scene, useful for "fit all". */

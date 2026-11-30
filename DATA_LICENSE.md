@@ -14,4 +14,6 @@ license your changes under the same terms.
 Third-party components / 第三方组件:
 
 - [CesiumJS](https://cesium.com/platform/cesiumjs/) — Apache License 2.0
-- Natural Earth II imagery bundled with CesiumJS — public domain ([naturalearthdata.com](https://www.naturalearthdata.com/))
+- Elevation for terrain and hillshade: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) (SRTM, GMTED2010, ETOPO1 and other public sources), loaded at runtime
+- Satellite imagery: [Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX IT Services GmbH, CC BY 4.0 (contains modified Copernicus Sentinel data 2016), loaded at runtime
+- Rivers and lakes (`content/basemap/hydro.json`, built by `pnpm hydro`): [Natural Earth](https://www.naturalearthdata.com/) 1:10m, public domain

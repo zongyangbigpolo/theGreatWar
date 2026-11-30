@@ -11,7 +11,7 @@ import {
   type Lang,
   type Scene,
 } from '@tgw/core';
-import { CesiumRenderer } from '@tgw/renderer-cesium';
+import { CesiumRenderer, type BasemapStyle } from '@tgw/renderer-cesium';
 import { AppUi } from '@tgw/ui';
 import zh from '../../../locales/zh.json';
 import en from '../../../locales/en.json';
@@ -30,15 +30,25 @@ let scene: Scene | undefined;
 let player: Player | undefined;
 let urlTimer: number | undefined;
 
+let basemap: BasemapStyle = params.get('basemap') === 'map' ? 'map' : 'satellite';
 const renderer = new CesiumRenderer({
   ionToken: params.get('ion') ?? import.meta.env.VITE_CESIUM_ION_TOKEN,
-  imagery: params.get('imagery') === 'osm' ? 'osm' : 'naturalEarth',
+  basemap,
+  terrain: params.get('terrain') !== '0',
+  exaggeration: Number(params.get('exaggeration')) || 2,
+  hydroUrl: dataUrl('hydro.json'),
 });
 
 const ui = new AppUi(document.getElementById('app')!, {
   strings: { zh, en },
   lang,
+  basemap,
   callbacks: {
+    onBasemapChange: (style) => {
+      basemap = style;
+      renderer.setBasemap(style);
+      syncUrl();
+    },
     onSelectBattle: (id) => void openBattle(id),
     onLangChange: (next) => {
       lang = next;
@@ -66,6 +76,8 @@ function syncUrl() {
   urlTimer = window.setTimeout(() => {
     const q = new URLSearchParams(location.search);
     q.set('lang', lang);
+    if (basemap === 'map') q.set('basemap', 'map');
+    else q.delete('basemap');
     if (scene) q.set('battle', scene.id);
     if (player) q.set('t', secondsToHistDate(player.t));
     history.replaceState(null, '', `?${q.toString()}`);

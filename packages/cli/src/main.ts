@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { compileBattle, compileCatalog, type Issue } from '@tgw/core';
 import { REPO_ROOT, checkLocales, jsonSchemas, loadContent } from './content';
+import { buildHydro } from './hydro';
 
 function report(issues: Issue[]): boolean {
   for (const i of issues) console.error(`✗ ${i.where}: ${i.message}`);
@@ -24,6 +25,8 @@ function compile(outDir: string) {
   for (const b of content.battles) {
     writeFileSync(join(outDir, 'battles', `${b.id}.json`), JSON.stringify(compileBattle(b, content.sources)));
   }
+  const hydro = join(REPO_ROOT, 'content', 'basemap', 'hydro.json');
+  if (existsSync(hydro)) copyFileSync(hydro, join(outDir, 'hydro.json'));
   console.log(`✓ wrote ${relative(REPO_ROOT, outDir)}`);
 }
 
@@ -74,7 +77,8 @@ if (cmd === 'validate') validate();
 else if (cmd === 'compile') compile(arg ?? join(REPO_ROOT, 'apps', 'web', 'public', 'data'));
 else if (cmd === 'new') newBattle(arg);
 else if (cmd === 'schema') writeSchemas();
+else if (cmd === 'hydro') buildHydro(join(REPO_ROOT, 'content', 'basemap')).then((f) => console.log(`✓ wrote ${relative(REPO_ROOT, f)}`));
 else {
-  console.error('usage: tgw <validate|compile [outDir]|new <id>|schema>');
+  console.error('usage: tgw <validate|compile [outDir]|new <id>|schema|hydro>');
   process.exit(1);
 }

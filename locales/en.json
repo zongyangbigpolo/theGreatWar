@@ -19,5 +19,7 @@
   "tl.scrub": "Scrub time",
   "narrative.start": "Press play or pick a phase on the timeline.",
   "narrative.phase": "Phase {n} of {total}",
-  "narrative.source": "Source: "
+  "narrative.source": "Source: ",
+  "style.satellite": "Satellite",
+  "style.map": "Campaign map"
 }

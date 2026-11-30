@@ -30,6 +30,11 @@ html, body, #app { margin: 0; height: 100%; background: #0b0c0e; color: var(--tg
 .tgw-lang button:first-child { border-radius: 6px 0 0 6px; }
 .tgw-lang button:last-child { border-radius: 0 6px 6px 0; }
 .tgw-lang button.active { background: var(--tgw-accent); color: #1a1a1a; border-color: var(--tgw-accent); }
+.tgw-style { display: flex; gap: 2px; margin-top: 8px; }
+.tgw-style button { flex: 1; background: transparent; color: var(--tgw-muted); border: 1px solid var(--tgw-line); padding: 2px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+.tgw-style button:first-child { border-radius: 6px 0 0 6px; }
+.tgw-style button:last-child { border-radius: 0 6px 6px 0; }
+.tgw-style button.active { background: rgba(255, 255, 255, 0.14); color: var(--tgw-fg); }
 
 .tgw-list { overflow: auto; padding: 8px 8px 12px; }
 .tgw-list h2 { margin: 10px 8px 4px; font-size: 12px; font-weight: 600; color: var(--tgw-muted); text-transform: uppercase; letter-spacing: 0.06em; }
